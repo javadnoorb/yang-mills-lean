@@ -59,11 +59,11 @@ the gauge group only through `dim g`.
 
 The definition is **not equivalent** to Jaffe–Witten's text. It is a *sufficient*, Wilson-lattice route: a
 construction by another route (another lattice action, other boundary conditions, a diagonal limit) would need a
-universality theorem before it counts. It is stronger than Jaffe–Witten in some places and weaker in two (no
-general operator product expansion is required, only two short-distance laws, for the stress tensor's two-point
-function and for its trace to next-to-leading order, plus the two-loop running of the bare coupling; and the stress
-tensor must generate the Lorentz transformations of the fields, but is not itself required to transform as a tensor:
-only its trace is required to be a scalar). The full list, and a requirement-by-requirement comparison table with
+universality theorem before it counts. It is stronger than Jaffe–Witten in some places (above all, the Wilson route) and weaker in two: no general
+operator product expansion is required (only two short-distance laws, for the stress tensor's two-point function and
+for its trace to next-to-leading order, plus the two-loop running of the bare coupling), and the stress tensor
+itself is not required to transform as a tensor (only its trace is required to be a scalar; it must still generate
+the translations and Lorentz transformations of the fields). The full list, and a requirement-by-requirement comparison table with
 Jaffe–Witten for the current version (Target v6), are in [TRANSPARENCY.md](TRANSPARENCY.md) §3.
 
 This is **Target v6** (2026-12-10): three changes to Target v5. The non-triviality clause is about the whole theory
