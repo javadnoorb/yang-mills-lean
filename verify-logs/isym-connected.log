@@ -1,0 +1,91 @@
+COMMIT 0e5203e00deea551049cef92254e3ddc6af81f6c
+info: downloading installer
+== source scan
+SCAN GroupClassSpec:9:Uncompiled; uncertain syntax is marked `-- UNSURE`.
+== statement checksums
+d31b227db6e6e1f2aa5eaa66d3b004609fe7470dc2ac3825e0dce882a5fa4fe9  decouple/Challenge.lean
+e48b0be2b72d16b9b87c6c1923b3ae814270387bf9312b5cb0661dfa3e243749  decouple/ChallengeSpec.lean
+42a3df605c3e34b6e26ca2c9f0bcc524b418330b459b94a40efa6968d1d60185  decouple/ConstantLimit.lean
+412f29ed5d9de79109b869c4b5776841fe05dd96b303fb3f176e13017dc871f4  decouple/Decouple.lean
+55c1bf73bad468e8a72dedbe000f0cdc9a1a707ebf3fbdb6bcede66ab353549e  decouple/EnergyMomentum.lean
+51ec1bc944227fee6fe7e608881529885646a0ef07a8a2d5002092029c0c1de9  decouple/EnergyMomentumSpec.lean
+70dacbb1167454944f87aa9e14c7aa4724f0be5255f3c74d5944127cca380558  decouple/IsYangMills.lean
+d8ee5858cf04181ef590ec343e08c965d15f3c3a12a61d04e68e73cb667fa4f7  decouple/IsYangMillsControls.lean
+56a88c78f75ae0ee0d35a8b1371ec60c6d4ace64ffb27e1fd965f4ae0b0f9b0c  decouple/IsYangMillsPartial.lean
+9290a1514e9dc49ae51c3de248b5323b29253ae5a4bed22ec402e65114188c66  decouple/NoBlind.lean
+2563cb170fde0f7d0a6d03ae6d13222de33179d74da8d7cfdc9d86b46d6d3355  decouple/NoBlindTrace.lean
+19b6b8702fa482a8f9f71e644d471ad6f08ffb03db079dd44f941783269a4b73  decouple/NoConstant.lean
+94111ad258b4218a263fcc0a7136446d5a6eff0e090809b72036fb3a7aecfff8  decouple/PublicTheory.lean
+c1542c816cd42d23448b66b4cb021c7f3bdad64b64f1c643dde27147ce0c3233  decouple/PublicWilson.lean
+a5364ab3205caf5ea73624f3a4f2bd3b034fef5404a7b1cd9612e318cb1ce045  decouple/Restate.lean
+bf2db327f1b79873257292f201808a712cea4d04a33126689d3402ef06cdd22a  decouple/RestateEquiv.lean
+daa2f430770b82d096beeb81c282157f2edc86bf9ef6d5d0f16dd90035f271b0  decouple/StrongSpec.lean
+5901f0a21552b474c8cf29ae150c9a34e4fe40ae5398b33c5a5d3fb4e0339307  decouple/StrongSpec2.lean
+9f6f5d1b403b74a541fb4d7ddffbb1f06c9b03ac6e6ce8cad9f2a73b177c8e14  decouple/StrongSpec3.lean
+2c3b7bc535ceb1b3062247d161ba463248d34a275d3b7ead0344e2b7823f2a79  targets/AdapterSpec.lean
+a5b59b2d27299725f1aaeeec2af9128b2403486001e83fb066565d5ac9f6ca6e  targets/AllToriSpec.lean
+930853e3212e25536a0b8ff2cbf4879dabb10deb3fd5e469943163c0192423b0  targets/CrossoverSpec.lean
+e453a1380f27be5d8d965558536cc313e366ca41eccd508259a8ac3df9c39229  targets/DoublingSpec.lean
+b1174c2cb804c046882da591f36470ea9393801a460485781b90dd028ee190b2  targets/EndToEndSpec.lean
+72f1275535a24a9f2d42836bb6168cd6f442227e9fe98ed2dc5350faa50e5c3a  targets/GroupClassSpec.lean
+450f4c7b6f2bc358d490be672f0cd1b84f4314367822cf144cc576013682ad69  targets/HolonomyGaugeSpec.lean
+475edcf18abaafe42961d8b2701c0d31fcb3a0c32c3de1294855ae0f3f449bc2  targets/IRReductionSpec.lean
+78b605589470f2cd41497cbc9c9858e6b19addfff9dedb22efc271459bb39365  targets/LIRSpec.lean
+fa4c2c5d32a80d31226ef294c7c9c99a6f4f0c5df5b4657062de664d84492ca0  targets/LUVSpec.lean
+813d5ff5fa8b47d121ad52043d2a30eacc28ddc0d0d4fb43b738aff489d26ed4  targets/MultiscaleSpec.lean
+0ebe794e68f7c6d6d2d4ed61eb04a4fcee7130caf75ab75b67b3509d47383cd5  targets/ONDecaySpec.lean
+4ec9135dd1c2baacd2e2b1593c09e45fc071e5b3b78bd93af0812a6d7686bf07  targets/ONFreeSpec.lean
+8d0d4df21b0f82922b17eb00c625151f6d2269a6669188a37e58b590609525c7  targets/ONSpec.lean
+c28b96377ede9abef0c0502714eb3bace63154740bc0636ef0dc3deec97fb3fe  targets/OSReconSpec.lean
+c0e2a223e94b39b1f74acb8bb2416096346586340c957aa0521469a00364c852  targets/OfScalarSpec.lean
+aa536acd3155b0f637c31959ef27230b9356a908b3e11e1e0341617e427910cd  targets/PMixEnergySpec.lean
+be8084ef8fa531749830fa04119273f5faa5700f2a0e0913e11ae7fdd761a615  targets/PMixNoInterpSpec.lean
+290bc954b5f4f1d9cb4c270a28de7b2a1e8ceb01e662f9f03bd8e69dc1609ec6  targets/PMixSpec.lean
+07b0cbd2c286ba7fc5a11dc0082d138e11906f5b2edf70ed37931ffb800c8e85  targets/StrongDefectSpec.lean
+944f142d89937c9db43b927a163f286a69e041f86b06ad5a28ce68f06ca22b45  targets/TransferCorrelationSpec.lean
+2c21a9cee8299ac9ddf43f6a2cf164bab61b7464f5fa9caa9503d36b39b97011  targets/TransferSpectrum.lean
+7978523f965b05230ad98e09d40f74307f29b572a31c92d91a7078da87a2e046  targets/TransferSpectrumModel.lean
+3ad95c39dfb1dcd6a005e68dfd6f12536a60f1dbec80c3d6f755619384977006  targets/TransferSpectrumSpec.lean
+cf7ccaf58491c643d1391a936c4caca0fac08bad216c105552a283d23059ab1b  targets/TwoDefectRectSpec.lean
+0ca44cd5faf3ea5a79acd1bfeb23393ee2e603d9753efd2be311e10899cccaed  targets/TwoDefectSpec.lean
+9894d0e1e37196c06adf3ef85a58fec8aa62118f82f609083070000d06f1b3cc  targets/YMGapSpec.lean
+5fb4ff9e323cca2d03a0f90afd50752517a6c19e3bb8c8f690a0e293cae49b03  lattice/LatticeSpectralGap.lean
+56ea55ae208018103b561559541011d63971e900931f00b56785fb498096a7c0  lattice/PositiveSpec.lean
+343eb82673a2cc9ffdb16de0eee363dfe61a9473fab6ed0bb6a3f0f1e3eca6a9  lattice/TwoDContSpec.lean
+648f42469931ff1d27dffb98c8114a6d3b639f64c7d0cda5ab160e693657c741  lattice/TwoDRGSpec.lean
+68af7cc2e1471eefd903bf2e005295d1fc05084dfa8e9488030c817088624f90  lattice/TwoDSpec.lean
+== build
+  [haar.IsInvInvariant]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [haar.IsInvInvariant] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: IRWilson.lean:279:0: automatically included section variable(s) unused in theorem `YangMills.Targets.IR.Wilson.P_end`:
+  [haar.IsInvInvariant]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [haar.IsInvInvariant] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: IRWilson.lean:292:0: automatically included section variable(s) unused in theorem `YangMills.Targets.IR.Wilson.P_mid`:
+  [haar.IsInvInvariant]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [haar.IsInvInvariant] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8703/8704] Built IRReductionRP (14s)
+✔ [8704/8704] Built GroupClass (3.9s)
+Build completed successfully (8704 jobs).
+BUILD_OK
+== statement match and axioms
+'YangMills.Targets.UVLimit.reductionSkeleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Targets.GroupClass.millenniumUnfold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Targets.GroupClass.reductionSkeletonFor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Targets.GroupClass.reductionSC' depends on axioms: [propext, Classical.choice, Quot.sound]
+AXIOMS_RAN
+== leanchecker
+LC IsYangMills rc=0
+LC IsYangMillsControls rc=0
+LC ReductionSkeleton rc=0
+LC GroupClassSpec rc=0
+LC GroupClass rc=0
+RECHECK_DONE
