@@ -1,6 +1,7 @@
 -- YangMillsTarget snapshot of `ym-target/YangMillsTarget/Controls/ShortDistance.lean` (working repository); text identical to the source except this line and the import lines.
 import YangMillsTarget.Statement
 import YangMillsTarget.Controls.TrivialAndFreeFail
+import YangMillsTarget.Controls.V5
 
 /-! # Controls for the two short-distance laws of Part C
 
@@ -20,13 +21,19 @@ This file holds:
    `connectedPair Θ Θ = connectedTwoBase Θ` (the one-field form the Target used before Q42).
 2. The strengthening check: Part C without the two laws (the previous version of the Target), restated as a local
    definition (`StressAndInteractionBase`), is implied by Part C; so is the previous `IsYangMills`, and the previous
-   problem. -/
+   problem.
+
+Target v6 (adopted 2026-12-10): `StressAndInteractionBase` contains the v5 clause `NotWickOfFree`, which v6 weakens to
+`NotWickTheory` (Q283), so v6 does not imply it. Section 2 is therefore rebased on the frozen v5 copy
+(`Controls.V5.StressAndInteractionV5`, `IsYangMillsV5`, `MillenniumYangMillsV5`): it checks the step v3 → v5 as
+before; the step v5 → v6 is in `Controls.V5`. -/
 
 set_option autoImplicit false
 noncomputable section
 namespace YangMills.Controls.ShortDistance
 open Function Filter Set Topology
 open YangMills.ShortDistance (inversionAlongTime kronecker ttStructure)
+open YangMills.Controls.V5 (StressAndInteractionV5 IsYangMillsV5 MillenniumYangMillsV5)
 
 /-! ## 1. Controls on the two laws -/
 
@@ -234,8 +241,8 @@ def StressAndInteractionBase (T : QFTCandidate) (g : GaugeGroup) : Prop :=
     T.theory.adjointLabel (∑ i, Tij i i) = ∑ i, Tij i i ∧
     ∀ s : T.theory.poincare.Symmetry, T.theory.poincare.onLabels s (∑ i, Tij i i) = ∑ i, Tij i i
 
-/-- **Strengthening.** Part C implies Part C without the two laws. -/
-theorem StressAndInteraction.toBase {g : GaugeGroup} (h : T.StressAndInteraction g) :
+/-- **Strengthening.** Part C (of v5, frozen) implies Part C without the two laws. -/
+theorem stressAndInteractionV5_toBase {g : GaugeGroup} (h : StressAndInteractionV5 T g) :
     StressAndInteractionBase T g := by
   obtain ⟨Tij, σ, hσ, hs, hw, hl, hn, ha, hp, -, -⟩ := h
   simp only [connectedPair_self] at hl
@@ -247,7 +254,7 @@ theorem StressAndInteraction.leading_of_nlo {g : GaugeGroup} (h : T.StressAndInt
       Tendsto (fun r : ℝ => (r ^ 8 * (Real.log r⁻¹) ^ 2 : ℝ) • T.connectedPair (∑ i, Tij i i) (∑ i, Tij i i) r)
         (𝓝[>] 0)
         (𝓝 ((3 * (Module.finrank ℝ g.lieAlgebra : ℝ) / Real.pi ^ 4 : ℝ) : ℂ)) := by
-  obtain ⟨Tij, -, -, -, -, -, -, -, -, -, hnlo⟩ := h
+  obtain ⟨Tij, -, -, -, -, -, -, -, -, -, hnlo, -⟩ := h
   exact ⟨Tij, traceNLO_imp_trace hnlo⟩
 
 /-- `IsYangMills` of the previous version of the Target (same structure, Part C replaced by
@@ -261,13 +268,14 @@ structure IsYangMillsBase (g : GaugeGroup) (T : QFTCandidate) : Prop where
 def MillenniumYangMillsBase : Prop :=
   ∀ g : GaugeGroup, g.IsSimple → ConnectedSpace g.image → ∃ T : QFTCandidate, IsYangMillsBase g T ∧ T.MassGap
 
-/-- **Strengthening.** `IsYangMills` implies the previous `IsYangMills`: the two laws let in no new witness. -/
-theorem IsYangMills.toBase {g : GaugeGroup} {T : QFTCandidate} (h : IsYangMills g T) : IsYangMillsBase g T :=
-  ⟨h.qft, h.lattice, StressAndInteraction.toBase h.physics⟩
+/-- **Strengthening.** `IsYangMills` (of v5, frozen) implies the previous `IsYangMills`: the two laws let in no new
+witness. -/
+theorem isYangMillsV5_toBase {g : GaugeGroup} {T : QFTCandidate} (h : IsYangMillsV5 g T) : IsYangMillsBase g T :=
+  ⟨h.qft, h.lattice, stressAndInteractionV5_toBase h.physics⟩
 
-theorem millennium_imp_base : MillenniumYangMills → MillenniumYangMillsBase := by
+theorem millennium_imp_base : MillenniumYangMillsV5 → MillenniumYangMillsBase := by
   intro h g hg hc
   obtain ⟨T, hT, hgap⟩ := h g hg hc
-  exact ⟨T, IsYangMills.toBase hT, hgap⟩
+  exact ⟨T, isYangMillsV5_toBase hT, hgap⟩
 
 end YangMills.Controls.ShortDistance

@@ -4,7 +4,7 @@ This folder holds the AI review notes of the Target as they were written at the 
 for the redactions listed in [TRANSPARENCY.md](../TRANSPARENCY.md) §7. Read them as history:
 
 * **Severity words** ("serious", "HIGH", "fatal", ...) are the reviewers' own and refer to the version reviewed at
-  the time, not to the current Target v5. Every finding and what was done about it is summarized version by version
+  the time, not to the current Target v6. Every finding and what was done about it is summarized version by version
   in [CHANGELOG.md](../CHANGELOG.md), and the errors in [TRANSPARENCY.md](../TRANSPARENCY.md) §4.
 * **Names and references** are those of the time: older Lean names (renamings in CHANGELOG, "Names", "Release
   polish", "Readability"), internal job numbers (Q25, Q28, ...), section numbers of earlier drafts of the README and
@@ -27,4 +27,4 @@ for the redactions listed in [TRANSPARENCY.md](../TRANSPARENCY.md) §7. Read the
 | 2026-11-27 | `review-target-v4-prepublication-2026-11-27.md` | pre-publication review of Target v4 as a whole; script `scripts/q32_checks.py` |
 
 The Jaffe–Witten comparison table inside the 2026-11-24 review is out of date: it predates the order of limits of
-v3, the laws of v4 and the change of v5. The current table is in [TRANSPARENCY.md](../TRANSPARENCY.md) §3.
+v3, the laws of v4 and the changes of v5 and v6. The current table is in [TRANSPARENCY.md](../TRANSPARENCY.md) §3.

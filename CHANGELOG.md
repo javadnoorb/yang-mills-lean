@@ -6,7 +6,49 @@ approved by the maintainer with the diff shown. Every review was done by AI agen
 notes (`notes/`, see `notes/README.md`) and recheck logs (`verify-logs/`). A "recheck" below means a fresh-clone
 recheck: source scan, build, `#print axioms` showing only the three standard axioms, and `leanchecker`.
 
-## This release: 2026-12-10 (Target v5; first public release)
+## This release: Target v6, 2026-12-10 (approved by the maintainer, 2026-12-10; current)
+
+Three changes of `IsYangMills`, approved together with the diff shown. `MillenniumYangMills` itself reads as before.
+
+* **Non-triviality is about the whole theory.** Part C's clause `NotWickOfFree Θ` (the trace `Θ` alone is not a Wick
+  polynomial of finitely many generalized free fields) becomes `NotWickTheory`: no finite family of generalized free
+  fields and no assignment of Wick polynomials to the fields reproduces all the Euclidean functions of the theory.
+  This is Jaffe–Witten's "non-trivial" (the measure is not Gaussian) and a weakening: the old clause implies the new
+  one (`QFTCandidate.notWickTheory_of_notWickOfFree`); every Wick theory still fails (`Controls.not_of_wick`). The old
+  clause is kept in `Controls/TrivialAndFreeFail.lean` under its old name.
+* **The rotation Ward identity.** Part C gains `WardRotation` as its last conjunct: the stress tensor generates the
+  Lorentz transformations of every field (the orbital part follows from the translation identity; the spin part is
+  the Lorentz action on field labels of Part A; for boosts a factor `i` from the continuation `t = iτ`, with `−i`
+  also admitted). A strengthening: dropping it gives back the rest of Part C (`Controls.WardRotationV6.toNoRotation`).
+* **One representation per group.** Part B may build the Wilson lattice in any faithful unitary representation of
+  the group (a presentation `g'` isomorphic to `g` as a topological group) whose trace sees every automorphism
+  (`GaugeGroup.TraceSeesAutomorphisms`: every trace-preserving continuous automorphism is inner); v5 asked for every
+  faithful representation, each a separate obligation. `IsYangMills` now depends on the group only up to isomorphism
+  (`Controls.Representations.isYangMillsCongr`), and the group cannot be traded for a disconnected one with the same
+  Lie algebra (`notSwapSU2Pm`).
+* **Effect.** The first and third changes weaken the statement, the second strengthens it: neither version implies
+  the other. `Controls/V5.lean` holds a verbatim copy of the v5 definitions that changed and the exact comparisons
+  (v5 with the rotation clause added implies v6, group by group, for a representation that sees every automorphism;
+  at the level of the problem, given that every group has such a representation, which is argued but not
+  formalized). The other controls were rebased on that copy where they compared with v5 (`ShortDistance`,
+  `BeforeQ42`) or carry the new Part B (`ClosedOF`, `OrderOfLimits`).
+* **Review.** Three AI studies, one per change, and an adversarial AI review of the three together, blind to the
+  studies' verdicts (development repository, not published). The review confirmed the first two changes with minor
+  corrections and rederived the conventions of the rotation identity independently (spatial factor `+1`, boost
+  factor `i`; checked numerically on a free scalar field). It found one fatal problem in the first draft of the
+  third: a representation chosen freely could be SU(3) in `3 ⊕ 3̄`, whose loop traces are blind to charge
+  conjugation, so `closed` would never see the C-odd sector and the gap could be proved on the C-even sector alone.
+  Fixed before adoption by the automorphism condition. Minor findings fixed: a stale name in the Lean header, a row
+  of the failure table, the regularity the rotation identity asks of the label action (now in "Known gaps"), and the
+  sign of the Euclidean `T_tk = −i T^{0k}` in TRANSPARENCY (open question 6; it was `+i`).
+* **Build.** The v6 package passed the source scan, the build of all 16 modules, the axiom audit (only the three
+  standard axioms) and `leanchecker` on a fresh GitHub Actions runner on 2026-12-10, before the files were moved into
+  place (`Statement.lean` byte-identical; the control files differ only in comments).
+* Four new control files: `Controls/V5.lean`, `Controls/NotWickTheory.lean`, `Controls/WardRotation.lean`,
+  `Controls/Representations.lean` (README, "Controls"). Some controls of the new files are stated with their intended
+  verdict and not yet proved; they are marked as such.
+
+## First public release: 2026-12-10 (Target v5)
 
 The Lean package `YangMillsTarget` (Lean v4.32.0, Mathlib pinned): the statement (`Statement.lean`) and the modules
 it builds on (`Wightman`, `WilsonLattice`, `Ingredients`, `Continuation`), the controls (`Controls/`), the review
@@ -20,7 +62,7 @@ repository (README, "Layout"); a much wider snapshot of that repository made on 
   and TRANSPARENCY lacked v5, and that a control header still said "DRAFT, NOT adopted"; all fixed before release,
   then a recheck of this snapshot.
 
-## Target v5: the reflection pairing in `closed`, 2026-12-05 (approved by the maintainer, 2026-12-05; current)
+## Target v5: the reflection pairing in `closed`, 2026-12-05 (approved by the maintainer, 2026-12-05; superseded by v6)
 
 The completeness clause `closed` of Part B gains one hypothesis. Before, every loop polynomial `P` (with
 spacing-dependent coefficients `c`) whose own correlations converge had to be a field of the theory. Now its

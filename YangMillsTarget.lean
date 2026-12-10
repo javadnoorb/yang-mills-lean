@@ -11,3 +11,7 @@ import YangMillsTarget.Controls.ConnectedGroups
 import YangMillsTarget.Controls.ShortDistance
 import YangMillsTarget.Controls.ClosedOF
 import YangMillsTarget.Controls.BeforeQ42
+import YangMillsTarget.Controls.V5
+import YangMillsTarget.Controls.NotWickTheory
+import YangMillsTarget.Controls.WardRotation
+import YangMillsTarget.Controls.Representations

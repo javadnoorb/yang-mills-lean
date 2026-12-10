@@ -14,6 +14,10 @@ with `connectedTwoBase T` (`Controls.ShortDistance`, the removed definition) in 
 `connectedPair_self : T.connectedPair Θ Θ r = connectedTwoBase T Θ r`. So the edit changes the kernel terms, not the
 meaning: `millennium_iff_beforeQ42 : MillenniumYangMills ↔ MillenniumYangMillsBeforeQ42`.
 
+Target v6 (adopted 2026-12-10): the comparison is with Target v5 as frozen in `Controls.V5` (`StressAndInteractionV5`,
+`IsYangMillsV5`, `MillenniumYangMillsV5`), since v6 changes Part C (Q283, Q284) and Part B (Q285); Q42 Part II
+was an edit of v4/v5 wording, so its check belongs with v5. The step v5 → v6 is in `Controls.V5`.
+
 Mutant (recorded in `verify-logs/q36-s4-2026-11-29.md`): with law 2's coefficient `−102/121` changed to
 `−101/121` in the copy of `StressAndInteraction`, the same proof of `stressAndInteraction_iff_beforeQ42` does not
 build. -/
@@ -23,6 +27,7 @@ noncomputable section
 namespace YangMills.Controls.BeforeQ42
 open Function Filter Set Topology
 open YangMills.Controls.ShortDistance (connectedTwoBase connectedPair_self)
+open YangMills.Controls.V5 (StressAndInteractionV5 IsYangMillsV5 MillenniumYangMillsV5)
 
 /-! ## The definitions before Q42 Part II (verbatim from `q36`, `connectedTwo` → `connectedTwoBase`) -/
 
@@ -66,17 +71,17 @@ theorem traceLawNextOrder_iff_beforeQ42 (T : QFTCandidate) (Θ : T.labels.carrie
   simp only [connectedPair_self]
 
 theorem stressAndInteraction_iff_beforeQ42 (T : QFTCandidate) (g : GaugeGroup) :
-    T.StressAndInteraction g ↔ StressAndInteractionBeforeQ42 T g := by
-  unfold QFTCandidate.StressAndInteraction StressAndInteractionBeforeQ42
+    StressAndInteractionV5 T g ↔ StressAndInteractionBeforeQ42 T g := by
+  unfold StressAndInteractionV5 StressAndInteractionBeforeQ42
   simp only [connectedPair_self, traceLawNextOrder_iff_beforeQ42]
 
 theorem isYangMills_iff_beforeQ42 (g : GaugeGroup) (T : QFTCandidate) :
-    IsYangMills g T ↔ IsYangMillsBeforeQ42 g T :=
+    IsYangMillsV5 g T ↔ IsYangMillsBeforeQ42 g T :=
   ⟨fun h => ⟨h.qft, h.lattice, (stressAndInteraction_iff_beforeQ42 T g).1 h.physics⟩,
     fun h => ⟨h.qft, h.lattice, (stressAndInteraction_iff_beforeQ42 T g).2 h.physics⟩⟩
 
-theorem millennium_iff_beforeQ42 : MillenniumYangMills ↔ MillenniumYangMillsBeforeQ42 := by
-  unfold MillenniumYangMills MillenniumYangMillsBeforeQ42
+theorem millennium_iff_beforeQ42 : MillenniumYangMillsV5 ↔ MillenniumYangMillsBeforeQ42 := by
+  unfold MillenniumYangMillsV5 MillenniumYangMillsBeforeQ42
   simp only [isYangMills_iff_beforeQ42]
 
 end YangMills.Controls.BeforeQ42

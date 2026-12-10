@@ -80,15 +80,17 @@ theorem validIn_of_current (o : LimitOrder) (h : ValidInCurrent R o) : R.ValidIn
 
 end current
 
-/-- `IsYangMills` BEFORE O-F. -/
+/-- `IsYangMills` BEFORE O-F (v6: with v6's choice of representation, so that only `closed` differs). -/
 structure IsYangMillsCurrent (g : GaugeGroup) (T : QFTCandidate) : Prop where
   qft : T.QFTAxioms
-  lattice : ∃ (R : WilsonLatticeOrigin g T) (o : LimitOrder), ValidInCurrent R o
+  lattice : ∃ g' : GaugeGroup, Nonempty (g.image ≃ₜ* g'.image) ∧ g'.TraceSeesAutomorphisms ∧
+    ∃ (R : WilsonLatticeOrigin g' T) (o : LimitOrder), ValidInCurrent R o
   physics : T.StressAndInteraction g
 
 theorem isYangMills_of_current (g : GaugeGroup) (T : QFTCandidate) (h : IsYangMillsCurrent g T) :
-    IsYangMills g T :=
-  ⟨h.qft, h.lattice.elim fun R ⟨o, hR⟩ => ⟨R, o, validIn_of_current R o hR⟩, h.physics⟩
+    IsYangMills g T := by
+  obtain ⟨g', he, hadm, R, o, hR⟩ := h.lattice
+  exact ⟨h.qft, ⟨g', he, hadm, R, o, validIn_of_current R o hR⟩, h.physics⟩
 
 /-- The Millennium problem BEFORE O-F. -/
 def MillenniumCurrent : Prop :=

@@ -110,15 +110,18 @@ theorem valid_iff : R.Valid ↔ R.ValidIn .torusFirst ∨ R.ValidIn .volumeFirst
 
 end torusOnly
 
-/-- `IsYangMills` with Part B in the torus-first order only (the earlier version). -/
+/-- `IsYangMills` with Part B in the torus-first order only (the earlier version; v6: with v6's choice of
+representation, so that only the order of limits differs). -/
 structure IsYangMillsTorusOnly (g : GaugeGroup) (T : QFTCandidate) : Prop where
   qft : T.QFTAxioms
-  lattice : ∃ R : WilsonLatticeOrigin g T, ValidTorusOnly R
+  lattice : ∃ g' : GaugeGroup, Nonempty (g.image ≃ₜ* g'.image) ∧ g'.TraceSeesAutomorphisms ∧
+    ∃ R : WilsonLatticeOrigin g' T, ValidTorusOnly R
   physics : T.StressAndInteraction g
 
 theorem isYangMills_of_torusOnly (g : GaugeGroup) (T : QFTCandidate) (h : IsYangMillsTorusOnly g T) :
-    IsYangMills g T :=
-  ⟨h.qft, h.lattice.elim fun R hR => ⟨R, valid_of_torusOnly R hR⟩, h.physics⟩
+    IsYangMills g T := by
+  obtain ⟨g', he, hadm, R, hR⟩ := h.lattice
+  exact ⟨h.qft, ⟨g', he, hadm, R, valid_of_torusOnly R hR⟩, h.physics⟩
 
 /-- The Millennium problem with the torus-first-only `IsYangMillsTorusOnly`. -/
 def MillenniumTorusOnly : Prop :=
@@ -410,8 +413,8 @@ theorem blind_not_validIn (g : GaugeGroup) (hg : g.IsSimple) (T : QFTCandidate) 
     | volumeFirst =>
       exact constant_limitVF R.family c hins _ hv.converges hcont
   have hzero := connected_zero_of_products T hqft R.field hv.spans c hS
-  exact Controls.not_of_connected_zero g hg T
-    (fun Θ => eventually_nhdsWithin_of_forall fun r hr => hzero Θ r hr) ⟨hqft, ⟨R, o, hv⟩, hphys⟩
+  exact Controls.not_partC_of_connected_zero g hg T
+    (fun Θ => eventually_nhdsWithin_of_forall fun r hr => hzero Θ r hr) hphys
 
 /-! ## (b) Mutants: families of constant loop polynomials with spacing/volume-dependent coefficients -/
 

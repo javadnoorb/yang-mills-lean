@@ -31,8 +31,9 @@ the redactions in §7.
 * **The machine** checks that the controls compile and depend only on the three standard axioms (`propext`,
   `Classical.choice`, `Quot.sound`), with `leanchecker` replaying them: a fresh-clone recheck (source scan for
   `sorry` and similar, build, axiom audit, `leanchecker`) passed for Target v5 in the development repository on
-  2026-12-05, and this repository's GitHub Actions workflow repeats the build, the axiom audit and `leanchecker` on
-  every push. **It does not check that `IsYangMills` captures Yang–Mills.**
+  2026-12-05, and for Target v6 on a fresh GitHub Actions runner on 2026-12-10 (before the files were moved into
+  place: `Statement.lean` byte-identical, the control files differing only in comments); this repository's GitHub
+  Actions workflow repeats the build, the axiom audit and `leanchecker` on every push. **It does not check that `IsYangMills` captures Yang–Mills.**
 * **AI agents** did every review (adversarial reviews, constants checks, reference check; listed in the CHANGELOG).
   They are not independent of each other in the way human referees would be: they used models of the same family
   and read each other's notes. Severity words in the notes are the reviewers' own.
@@ -40,16 +41,17 @@ the redactions in §7.
   diff shown: the Part B relaxation (2026-11-14), `closed` and the removal of `coeffVolume` (2026-11-15), the
   restriction to connected groups, the header refresh and keeping `NotWickOfFree` (2026-11-24), the order of limits
   and the two short-distance laws of Target v4 (2026-11-27), the renaming (2026-11-27; the statement unchanged,
-  kernel comparison shown), the header text (2026-11-28), one connected two-point function (2026-11-29) and the
-  reflection pairing in `closed` (Target v5, 2026-12-05). Approving a change is not the same as checking the whole
-  text.
+  kernel comparison shown), the header text (2026-11-28), one connected two-point function (2026-11-29), the
+  reflection pairing in `closed` (Target v5, 2026-12-05) and the three changes of Target v6 (2026-12-10: the
+  non-triviality clause about the whole theory, the rotation Ward identity, the choice of representation).
+  Approving a change is not the same as checking the whole text.
 * **A full human line-by-line review of the statement has not been done.**
 * **No outside expert has reviewed any part of it.** The questions prepared for experts are at the end of §3.
 
 **Partial positive control (development repository, not in this release).** It needs the OpenAI library. It shows
 that OpenAI's construction satisfies Part A, the Ward identity, the leading trace law and a Hermitian trace, for the
-statement as it stood before v4. It does not cover Part B (OpenAI's construction fails it), `NotWickOfFree`, the
-scalar clause or the v4 laws.
+statement as it stood before v4. It does not cover Part B (OpenAI's construction fails it), the non-triviality
+clause, the scalar clause, the v4 laws or the v6 rotation Ward identity.
 
 **Earlier names of the declarations.** The development repository also keeps the statement under older internal
 names (namespaces `YangMills.Clean`, `YangMills.Audit`, `YangMills.O2`, ...), which its other proofs import. A
@@ -65,16 +67,23 @@ Clay's. Labels such as S2 or F5 point to findings in the review notes.
 
 **Stronger than Jaffe–Witten:**
 * **The Wilson route (S2).** "Yang–Mills" means: reached as the continuum limit of the Wilson lattice action for
-  `g` at θ = 0, with the two-loop bare coupling, periodic tori, fixed-stencil Wilson-loop fields, along iterated
+  `g` (in a representation chosen by the construction, next item) at θ = 0, with the two-loop bare coupling, periodic tori, fixed-stencil Wilson-loop fields, along iterated
   limits. Another construction (another action, gradient-flow fields, other boundary conditions, a diagonal limit)
   would need a universality theorem first.
-* **Group class.** Connected compact groups with simple Lie algebra, in **every** faithful unitary representation
-  with closed image (also reducible ones, each a separate obligation), including non-simply-connected groups such as
-  SO(3). Jaffe–Witten say "compact simple gauge group".
-* **`NotWickOfFree`** (non-triviality): Θ is not a Wick polynomial of finitely many generalized free fields with
-  arbitrary two-point kernels, for all n-point functions. Redundant against every known witness and possibly very
-  hard to prove (F2); kept by the maintainer's decision pending an expert. The header's remark that a Wick
-  polynomial of infinitely many fields "B would have to exclude" understates what B does (it does exclude them; M5).
+* **The representation of Part B.** The group class is that of Jaffe–Witten ("compact simple gauge group"):
+  connected compact groups with simple Lie algebra, including non-simply-connected groups such as SO(3), one
+  obligation per group (since v6; v5 asked for **every** faithful unitary representation, each a separate
+  obligation). The construction chooses one faithful unitary representation (a presentation isomorphic to the group
+  as a topological group) for its Wilson action, and that representation must **see every automorphism**: every
+  trace-preserving continuous automorphism of it is inner. Without this, SU(3) in `3 ⊕ 3̄` (the same Wilson
+  measure as the defining representation) has loop traces blind to charge conjugation, so `closed` would never force
+  the C-odd sector into the theory, and the gap could be proved on the C-even sector alone. Such a representation
+  exists for every compact connected simple group (SU(N): the defining one; Spin(4k+2): a half-spin; Spin(4k):
+  `S₊ ⊕ V`; Spin(8): `S₊ ⊕ 2V`; E₆: `27`; groups without outer automorphisms: any) [argued, not formalized]. The
+  one-loop slope is computed in the trace form of the chosen representation, so the two-loop trajectory is the same
+  bare coupling for every choice. Residual (as in v5): the algebra generated by the traces in one representation
+  need not be all gauge-invariant functions (junction-type invariants); without a symmetry behind it this is not
+  expected to split off a sector.
 * **Completeness `closed`** asks for a full classification of renormalized lattice composites (F5). Since v5 only
   for polynomials whose reflection pairing converges as well as their own correlations; for a polynomial of definite
   reflection parity this is automatic.
@@ -85,7 +94,7 @@ Clay's. Labels such as S2 or F5 point to findings in the review notes.
   They are `3 dim g/π⁴` (trace law), `4 dim g/π⁴` times the tensor `I_{ij,kl}(e_t)` (stress-tensor law; Euclidean
   components, the `(t,k),(t,k)` components negative), `102/121` (next-to-leading trace law, `b₁/b₀²`), `51/121`
   (Part B, `b₁/(2b₀²)`) and the one-loop slope `11 C_A/(24π²)`, with the adjoint Casimir `C_A` computed in the trace
-  form `−Re tr(XY)/(n+1)` (`2N²` for SU(N) in the defining representation; a wrong slope makes the bare coupling
+  form `−Re tr(XY)/(n+1)` of the chosen representation (`2N²` for SU(N) in the defining representation; a wrong slope makes the bare coupling
   drift and no continuum limit exists). `3 dim g/π⁴`, `11 C_A/(24π²)` and `51/121` were checked twice
   (2026-11-13 and 2026-11-24); `4 dim g/π⁴`, `I_{ij,kl}` and `102/121` were recomputed independently by the
   2026-11-27 study of short-distance laws, its adversarial review and the v4 pre-publication review (all AI).
@@ -96,34 +105,49 @@ Clay's. Labels such as S2 or F5 point to findings in the review notes.
   `T × T → 1` term of the OPE), plus the two-loop running of the bare coupling. A general OPE clause was studied and
   not added: the only forms found were either satisfied by fake theories too, or needed renormalized perturbation
   theory as a formal object (`notes/study-ope-clauses-2026-11-27.md`).
-* **Only the translation Ward identity is asked.** No rotation (Lorentz) Ward identity, so `T` is not required to
-  generate Lorentz transformations, and the spins of the fields are not stated.
+* **The stress tensor need not transform as a tensor.** Since v6 the translation and the rotation (Lorentz) Ward
+  identities are both asked, so `T` generates the Lorentz transformations of every field (the spin part through the
+  Lorentz action on field labels of Part A; for boosts a factor `i`, with `−i` also admitted). Still not asked: that
+  `T_ij` itself transforms as a tensor (only its trace is required to be a scalar; argued harmless given the laws);
+  the spins of the fields are that Lorentz action, not listed field by field. The rotation identity also requires
+  the Lorentz action on a label to be differentiable in the rapidity, a regularity demand v5 did not make; it holds
+  when every field lies in a finite-dimensional Lorentz multiplet, as all local fields of bounded dimension do.
 * **Part C alone does not identify Yang–Mills.** Free Maxwell fields (`dim g` of them) satisfy Part A, the Ward
-  identity and the stress-tensor law exactly, and Part C sees the group only through `dim g` (Spin(7) and Sp(3), of
-  equal dimension, are indistinguishable to it). What makes the theory Yang–Mills is Part B (the state is the Wilson
-  measure for `g`); Part C is the "agrees with asymptotic freedom" clause. The clauses that exclude free fields are
-  the trace law and `NotWickOfFree`.
+  identities and the stress-tensor law exactly, and Part C sees the group only through `dim g` (Spin(7) and Sp(3),
+  of equal dimension, are indistinguishable to it). What makes the theory Yang–Mills is Part B (the state is the
+  Wilson measure for `g`); Part C is the "agrees with asymptotic freedom" clause. The clauses that exclude free
+  fields are the trace law (with its `log²` it excludes every theory whose `⟨ΘΘ⟩_c` is a power at short distance:
+  free, massive free and scale-invariant theories) and `NotWickTheory` (every Wick theory of finitely many
+  generalized free fields). Since v6 the non-triviality clause is about the theory as a whole (Jaffe–Witten's
+  "non-trivial": the measure is not Gaussian); v1–v5 asked that the trace alone not be a Wick polynomial
+  (`NotWickOfFree`), which is stronger. A theory whose trace alone is a Wick polynomial, next to a non-Wick sector,
+  passes Part C (the trace laws hold for a generalized free field with a log-dressed spectral weight); none with a
+  Ward stress tensor is known, and Part B excludes it (the state is the Wilson measure), as it excludes Wick
+  polynomials of infinitely many generalized free fields.
 
-**Comparison with Jaffe–Witten, for Target v5** (JW's requirements from the official Clay text, as quoted in the
-reviews; "relation" is the reviewers' judgment; the only v5 change is in `closed`, the local-operators row):
+**Comparison with Jaffe–Witten, for Target v6** (JW's requirements from the official Clay text, as quoted in the
+reviews; "relation" is the reviewers' judgment; the v6 changes are in the rows on the gauge group, the stress tensor
+and non-triviality; the v5 change was in `closed`, the local-operators row):
 
-| JW requirement | Target v5 | Relation |
+| JW requirement | Target v6 | Relation |
 |---|---|---|
 | Wightman (or OS) axioms, unique vacuum | Part A: W0–W3, Euclidean functions as the analytic continuation, unique vacuum | equivalent or stronger |
-| compact simple gauge group | connected, simple Lie algebra, every faithful representation a separate obligation | stronger (v2: connected only) |
-| quantum Yang–Mills (identification) | Part B: Wilson action for `g`, θ = 0, two-loop trajectory, fixed-stencil loop polynomials, periodic tori, one spacing sequence, either iterated order | stronger: a construction route (v3: either order) |
+| compact simple gauge group | connected, simple Lie algebra, one obligation per group (Part B chooses a faithful representation that sees every automorphism) | equal in substance (v2: connected only; v6: one obligation per group; the representation condition belongs to the Wilson route) |
+| quantum Yang–Mills (identification) | Part B: Wilson action for `g` in a chosen faithful representation that sees every automorphism, θ = 0, two-loop trajectory, fixed-stencil loop polynomials, periodic tori, one spacing sequence, either iterated order | stronger: a construction route (v3: either order) |
 | local operators = gauge-invariant polynomials in F and covariant derivatives | `spans` and `closed`, same order; since v5 `closed` covers only loop polynomials whose reflection pairing converges as well as their own correlations (automatic for a polynomial of definite reflection parity) | equivalent in spirit; cross-order gap R2; since v5 a field direction with vanishing own correlations but nonzero norm, reached by amplifying lattice artifacts, is not certified complete (own-moment completeness replaced by norm completeness) |
-| a stress tensor | symmetric, translation Ward identity, Hermitian scalar trace, law 1 on every component | weaker (no Lorentz Ward identity); otherwise equal |
+| a stress tensor | symmetric, translation and rotation Ward identities (it generates translations and Lorentz transformations), Hermitian scalar trace, the stress-tensor law on every component | equal, except that `T_ij` is not required to transform as a tensor (only its trace as a scalar); v5 lacked the rotation Ward identity |
 | short-distance agreement with asymptotic freedom; OPE | two-loop running; `⟨ΘΘ⟩_c` to next-to-leading order; `⟨TT⟩_c` leading; nothing else | weaker (no OPE beyond `T × T → 1`) |
-| non-trivial | `A ≠ 0` and `NotWickOfFree` | stronger |
+| non-trivial | `A ≠ 0` and `NotWickTheory`: the theory is not a Wick theory of finitely many generalized free fields | equal in substance (JW: a non-Gaussian measure); v1–v5's `NotWickOfFree` (the trace alone) was stronger |
 | mass gap Δ > 0 | `∃ m > 0`, no spectrum with `0 < q² < m²`, `q ≠ 0` | equivalent given Lorentz covariance |
 | limits as spacing → 0, volume → ∞ (no order named) | either iterated order, periodic boundary conditions, no diagonal limit | stronger in boundary conditions and iterated form |
 | uniqueness / universality | not asked | equal |
 
-Net: not equivalent to Jaffe–Witten; stronger in route, representations, non-triviality and boundary conditions,
-weaker in short-distance agreement and in the Lorentz Ward identity of the stress tensor. No reviewer found a
-non-Yang–Mills theory admitted by a deviation. (The older table in the 2026-11-24 review is out of date: torus
-first only, disconnected groups, no stress-tensor law, the completeness clause before v5.)
+Net: not equivalent to Jaffe–Witten; stronger in route (including the choice of representation) and boundary
+conditions, weaker in short-distance agreement and in the tensor covariance of the stress tensor. No reviewer found a
+non-Yang–Mills theory admitted by a deviation. v6 is neither stronger nor weaker than v5 as a formula: its
+non-triviality clause and its choice of representation weaken v5, its rotation Ward identity strengthens it. (The
+older table in the 2026-11-24 review is out of date: torus first only, disconnected groups, no stress-tensor law,
+the completeness clause before v5.)
 
 **Other choices:** θ = 0; only gauge-invariant local fields (no line operators); one spacing sequence chosen by the
 prover, no universality or uniqueness asked (Jaffe–Witten ask neither); the mass gap stated on the joint
@@ -139,23 +163,30 @@ review and in the v3 review):
    known obstruction in either order (torons and center symmetry on small tori; bulk transitions at fixed spacing)?
 3. Does every fixed-stencil loop polynomial with convergent own correlations converge jointly with all local fields,
    and do these limits exhaust the local polynomials in F and its covariant derivatives?
-4. Group class: unique vacuum for non-simply-connected groups at θ = 0; every faithful (also reducible)
-   representation as a separate obligation.
-5. Non-triviality: is `NotWickOfFree` true and provable for Yang–Mills, or is a nonzero trace amplitude (or a
-   nonzero connected four-point function of Θ) enough? The two-point function can never exclude a Wick
-   representation with arbitrary kernels, so the clause is about connected functions of Θ with n ≥ 3: is there a
-   known method to show that the connected three-point function of Θ in Yang–Mills is not a finite sum of products
-   of pair functions?
-6. Conventions of the stress-tensor law (v4): the Euclidean `T_tk = i T^{0k}`, `T_tt = −T^{00}`, `Θ_E = −T^μ_μ`, and
+4. Group class: unique vacuum for non-simply-connected groups at θ = 0. (Changed in v6: one representation per
+   group, chosen by the construction among those that see every automorphism, instead of every faithful
+   representation as a separate obligation. Remaining question: is that condition the right one, and is the
+   argument that such a representation exists for every compact connected simple group complete?)
+5. Non-triviality (changed in v6): is `NotWickTheory` (the theory is not a Wick theory of finitely many generalized
+   free fields) the right reading of Jaffe–Witten's "non-trivial", and is it provable for Yang–Mills? A route under
+   study: a conserved stress tensor obeying the Ward identities may force equations of motion on any finite Wick
+   theory that only free fields satisfy, which the trace law excludes; is such a lemma known? (The v5 question, whether
+   the trace ALONE is not a Wick polynomial, no longer bears on the Target.)
+6. Conventions of the stress-tensor law (v4): the Euclidean `T_tk = −i T^{0k}` (equivalently `T_tk = i T_{0k}` with
+   lower indices; earlier versions of this file had the sign wrong), `T_tt = −T^{00}`, `Θ_E = −T^μ_μ`, and
    the sign of the `(t,k),(t,k)` component of `I_{ij,kl}(e_t)`; is the free-gluon value `4 dim g/π⁴` exactly right
    with no contact-term or scheme effect?
 7. The next-to-leading trace law (v4) assumes `r⁸ L² ⟨ΘΘ⟩_c = A (1 + c log L/L + o(log L/L))`, a non-perturbative
    expansion in `1/L`: is this premise harder than the leading law?
-8. Reducible representations: for a connected group in a reducible representation whose Wilson action is
-   adjoint-dominated (e.g. SU(2), fundamental ⊕ adjoint), centre-flipped links are metastable, with density
-   `a^{0.89}` per link along the two-loop trajectory (computed in the v4 pre-publication review). Is the continuum
-   limit of local observables pure Yang–Mills of the same group? Should a formal target ask for irreducible (or
-   defining) representations only?
+8. Reducible representations (resolved in v6 as a question about the Target): since v6 the construction chooses
+   the representation, so no representation with metastable lattice defects (e.g. SU(2) in fundamental ⊕ adjoint,
+   with centre-flipped links of density `a^{0.89}` per link along the two-loop trajectory, computed in the v4
+   pre-publication review) has to be handled; the defining representations of SU(N) and Sp(N) are the standard
+   choice. Whether the continuum limit in such a representation is pure Yang–Mills of the same group remains a
+   physics question, no longer an obligation.
+9. The rotation Ward identity (v6): are its conventions right (spatial factor `+1`, boost factor `i` for the
+   continuation `t = iτ` used here; checked numerically for free fields), and is it the right way to ask that the
+   stress tensor generate the Lorentz group?
 
 ## 4. Errors found and corrected
 
@@ -165,16 +196,18 @@ Each entry gives the date found; details and the reviews are in [CHANGELOG.md](C
 * **The first `closed` could be voided** by a sign-alternating C-odd field, and **a clause added for the relaxed Part B (`coeffVolume`) constrained nothing** (both 2026-11-14): fixed in v1.
 * **Part B excluded a valid construction** for non-physical reasons, and **Part A asked too little regularity** of the continuation for the bridge to an OS library (2026-11-14): relaxed and strengthened.
 * **The group class was wider than Jaffe–Witten** (disconnected images such as O(2n)), undocumented (2026-11-24): fixed in v2.
-* **Process slips:** the negative controls were called proved before any `leanchecker` run (until 2026-11-24); a reviewer's claim about finite-spacing changes was false in the volume-first order (2026-11-27; the true statement and the counterexample are now controls); the v4 diff broke two proved results of the development repository before it landed (repaired and rechecked before the merge); the first snapshot recheck of v4 failed its strict source scan on the English word "admit" in a docstring (not the tactic; reworded, round 2 passed); the release map omitted two cited control files and the changelog lacked v5 (2026-12-10, fixed before release).
+* **Process slips:** the negative controls were called proved before any `leanchecker` run (until 2026-11-24); a reviewer's claim about finite-spacing changes was false in the volume-first order (2026-11-27; the true statement and the counterexample are now controls); the v4 diff broke two proved results of the development repository before it landed (repaired and rechecked before the merge); the first snapshot recheck of v4 failed its strict source scan on the English word "admit" in a docstring (not the tactic; reworded, round 2 passed); the release map omitted two cited control files and the changelog lacked v5 (2026-12-10, fixed before release); open question 6 of this file stated the Euclidean `T_tk = i T^{0k}` with the wrong sign (found by the v6 review, 2026-12-10; harmless for the statement, which uses only products of two such components, and now corrected).
 * **Docstring slips** (part of the reviewed text, all corrected): "no subsequence" claimed for spacings (M1); a wrong failure-table row (M6); a stale status line; after v3 a known-gaps bullet contradicting the statement (R1); six small inaccuracies of the Lean header (H1–H6, e.g. that the trivial theory passes all of Part B, which it does not if `closed` has a non-constant loop polynomial; the slope `11 C_A/(24π²)` missing from the constants list; corrected 2026-11-28 with the maintainer's OK on the text). Smaller slips are in the logs, e.g. a wrong namespace in a first `#print axioms` run (`verify-logs/q25-o2-build-2026-11-27.md`).
 * **The clause `closed` of Targets v1–v4 was false in the free U(1) lattice model** (2026-12-05): a clover polynomial with `a⁻³` coefficients has convergent own correlations that no field reproduces, so for Yang–Mills the clause also asserted an unproved dynamical fact. Fixed in v5 by the reflection-pairing hypothesis, a weakening.
+* **The first draft of the v6 representation choice reopened the sub-sector failure** (2026-12-10, found by the adversarial review of the v6 changes before adoption): letting the construction choose any faithful representation admitted SU(3) in `3 ⊕ 3̄`, whose loop traces cannot see the C-odd sector, so the gap could have been proved on the C-even sector alone. Fixed before adoption by the condition that the chosen representation see every automorphism.
 
 ## 5. What is NOT claimed
 
 * **No proof of the mass gap**, and no progress towards one. `MillenniumYangMills` is a definition (a `Prop`);
   nothing here proves it or any part of it.
 * **Not a certified faithful formalization** of the Clay problem: the definition is stronger in several places and
-  weaker in two (§3), and no expert has checked it.
+  weaker in two (§3: no general operator product expansion; the stress tensor need not transform as a tensor), and
+  no expert has checked it.
 * **Nothing computer-assisted** (interval arithmetic, numerical certificates) is in this release, and no result
   here depends on one.
 * The controls are consistency checks on the definition, not results about Yang–Mills theory. **This release
@@ -183,7 +216,7 @@ Each entry gives the date found; details and the reviews are in [CHANGELOG.md](C
   a proof of existence either, but its absence leaves open that the conjunction is inconsistent). In the
   development repository a partial positive control shows OpenAI's construction satisfying Part A, the Ward
   identity, the leading trace law and a Hermitian trace (for the text before v4; it fails Part B); nothing covers
-  Part B, `NotWickOfFree`, the scalar clause or the v4 laws.
+  Part B, the non-triviality clause, the scalar clause, the v4 laws or the v6 rotation Ward identity.
 * No human has reviewed the statement line by line and no expert has reviewed it; every review was by AI agents.
 * Claims attributed to other works are as stated by their authors or as read by AI agents (§6).
 
@@ -227,4 +260,4 @@ applies exactly these and fails if any does not match):
 changelog cite, e.g. `notes/gross-group-YM-audit-2026-11-14.md` (an audit of another group's work), the
 expert-question draft, the bridge files, the partial positive control `IsYangMillsPartial` (it needs a full build of
 the OpenAI library), the log of the 2026-11-29 edit (`verify-logs/q36-s4-2026-11-29.md`), the notes of the v5
-change, and the plan and session log.
+and v6 changes (three studies and the adversarial review of 2026-12-10), and the plan and session log.
