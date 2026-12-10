@@ -1,18 +1,30 @@
 # YangMillsTarget: a Lean statement of the Yang–Mills existence and mass gap problem
 
-> **Status (read this first).** This is a personal learning project. The statement and all Lean code here were
-> drafted by AI agents (Claude Code, running Anthropic's Claude models) under the direction of the maintainer. The
-> statement went through several adversarial reviews, **all of them by AI
-> agents**; every review, including the ones that found errors, is published here (`notes/`, summarized in
-> [TRANSPARENCY.md](TRANSPARENCY.md)). The maintainer approved each change to the statement, but **a full human
-> line-by-line review has not been done**, and **no outside expert has reviewed it**. The Lean kernel checks the
-> proofs of the controls; it cannot check that the statement means what its documentation says. Nothing here is a
-> proof of the mass gap, or progress towards one.
+> **Status (read this first).**
+>
+> * **Nothing here is a proof of the mass gap, or progress towards one.** This repository contains a *statement*
+>   of the problem, not a solution.
+> * **Drafted by AI.** The statement and all Lean code were drafted by AI agents (Claude Code, running Anthropic's
+>   Claude models) under the maintainer's direction. This is an independent project.
+> * **Reviewed only by AI.** The statement went through several adversarial reviews, **all of them by AI agents**.
+>   Every review, including the ones that found errors, is published here (`notes/`, summarized in
+>   [TRANSPARENCY.md](TRANSPARENCY.md)).
+> * **No full human review, no outside expert.** The maintainer approved each change to the statement with the diff
+>   shown, but **a full human line-by-line review has not been done**, and **no outside expert has reviewed it**.
+> * **What the machine checks.** The Lean kernel checks the proofs of the controls (sanity theorems about the
+>   statement). It cannot check that the statement means what its documentation says.
 
 ## What this is
 
-One Lean 4 definition, `YangMills.MillenniumYangMills` (in `YangMillsTarget/Statement.lean`), meant to state
-the Clay Millennium problem of Jaffe and Witten: for every compact simple gauge group, a quantum Yang–Mills theory
+The Clay Mathematics Institute's Yang–Mills problem, posed by Jaffe and Witten, asks for a proof that for every
+compact simple gauge group, quantum Yang–Mills theory exists on four-dimensional space-time (in the sense of
+rigorous quantum field theory) and has a mass gap: its lightest particle has strictly positive mass. This repository
+is an attempt to write that question down precisely as a single Lean 4 definition, together with machine-checked
+sanity controls that test whether parts of the definition mean what they should. It contains no proof of the
+problem, nor any part of one.
+
+Technically: one Lean 4 definition, `YangMills.MillenniumYangMills` (in `YangMillsTarget/Statement.lean`, called
+"the Target" in these documents), states that for every compact simple gauge group a quantum Yang–Mills theory
 exists on ℝ⁴ and has a mass gap. The hard part is saying what "is Yang–Mills" means; that is the predicate
 `IsYangMills g T`, in three parts:
 
@@ -40,9 +52,10 @@ construction by another route (another lattice action, other boundary conditions
 universality theorem before it counts. It is stronger than Jaffe–Witten in some places and weaker in two (no
 general operator product expansion is required, only two short-distance laws, for the stress tensor's two-point
 function and for its trace to next-to-leading order, plus the two-loop running of the bare coupling; and only the
-translation Ward identity is asked). The full list is in [TRANSPARENCY.md](TRANSPARENCY.md) §5, which also holds the
-Jaffe–Witten comparison table refreshed for v4 (the table in the 2026-11-24 review is out of date: it predates the
-order of limits of v3 and the laws of v4).
+translation Ward identity is asked). The full list, and a requirement-by-requirement comparison table with
+Jaffe–Witten for the current version (Target v5), are in [TRANSPARENCY.md](TRANSPARENCY.md) §3. (The comparison
+table inside the 2026-11-24 review in `notes/` is out of date: it predates the order of limits of v3, the laws of v4
+and the change of v5.)
 
 This is **Target v5** (2026-12-05): Target v4 plus one weakening of the completeness clause `closed` (the reflection
 pairing hypothesis). Version history: [CHANGELOG.md](CHANGELOG.md).
@@ -53,27 +66,47 @@ The controls are machine-checked theorems *about* the statement, showing that so
 They are consistency checks, not deep results.
 
 **All controls are negative or mutant controls, or consistency checks between clauses. This release contains no
-positive control: nothing in it shows that Parts A, B and C can be satisfied together.** In the working repository
-(not in this release; it needs the OpenAI library) a partial positive control shows Part A, the Ward identity, the
-leading trace law and a Hermitian trace satisfied by OpenAI's construction, for the text before v4; it does not
-cover Part B (OpenAI's construction fails it), `NotWickOfFree`, the scalar clause or the v4 laws.
+positive control: nothing in it shows that Parts A, B and C can be satisfied together.** In the private development
+repository (not in this release; it needs the OpenAI library) a partial positive control shows Part A, the Ward
+identity, the leading trace law and a Hermitian trace satisfied by OpenAI's construction, for the text before v4; it
+does not cover Part B (OpenAI's construction fails it), `NotWickOfFree`, the scalar clause or the v4 laws.
 
-| Module | Content |
+In brief, the controls show:
+
+* the trivial theory and Wick polynomials of finitely many free fields fail `IsYangMills` (`TrivialAndFreeFail`);
+* the two orders of limits are genuinely different, subsequence mutants fail, and gauge-blind insertions fail Part B
+  (`OrderOfLimits`);
+* wrong constants in the short-distance laws are rejected (`ShortDistance`);
+* the restriction to connected groups is satisfiable and excludes something (`ConnectedGroups`);
+* each change of the statement relates to the previous text as claimed: v5 is implied by v4 (`ClosedOF`), v4
+  implies v3 (`ShortDistance`), v3 is implied by the torus-first-only text (`OrderOfLimits`), and a 2026-11-29
+  simplification changed nothing (`BeforeQ42`).
+
+The details, module by module (all modules are under `YangMillsTarget/Controls/`):
+
+| Module (namespace) | Content |
 |---|---|
-| `YangMillsTarget/Controls/TrivialAndFreeFail.lean` (namespace `YangMills.Controls`) | `not_of_connected_zero`: a theory with vanishing connected two-point functions (the trivial theory, gauge-blind constant insertions) fails `IsYangMills`; `not_of_wick`: Wick polynomials of finitely many generalized free fields fail it |
-| `YangMillsTarget/Controls/OrderOfLimits.lean` (namespace `YangMills.Controls.OrderOfLimits`) | Target v3: the old (torus-first only) statement implies the new one; subsequence mutants fail; the two orders of limits really differ (`orders_differ`, `orders_differ_converse`); gauge-blind insertions fail Part B in both orders; finite-spacing changes and the volume-first proviso (with a counterexample showing it is needed) |
-| `YangMillsTarget/Controls/ShortDistance.lean` (namespace `YangMills.Controls.ShortDistance`) | Target v4: values of the stress-tensor structure `I_{ij,kl}(e_t)` and its zero trace; wrong amplitudes (`2 dim g/π⁴`, the `2⁸` slip) and wrong next-to-leading coefficients (`+102/121`, `−51/121`, `0`) are incompatible with the laws; a theory with vanishing connected two-point functions fails; v4 implies the previous version (`IsYangMills.toBase`) |
-| `YangMillsTarget/Controls/ConnectedGroups.lean` (statements first, then proofs; namespace `YangMills.Controls.ConnectedGroups`) | Target v2: SU(2) is connected (`su2Connected`); some simple group satisfies both hypotheses (`hypothesesSatisfiable`: non-vacuity); `{u ∈ U(2) : det u = ±1}` is simple and not connected, so the connectedness hypothesis excludes something (`connectednessRestricts`) |
-| `YangMillsTarget/Controls/ClosedOF.lean` (namespace `YangMills.Controls.ClosedOF`) | Target v5: the v4 statement implies v5 (`millennium_of_current`, against a verbatim copy of the old `closed`); `osConj` is the lattice Osterwalder–Seiler conjugate (`eval_osConj`); for a polynomial of definite reflection parity the new hypothesis follows from the old one (`pairing_of_parity`; spatial plaquettes `Re tr U_□`, `Im tr U_□`: `pairing_spatialPlaq`); the pairing ignores unimodular phases of the coefficients (`pairing_phase_invariant`); mutant `not_osConjNoBar` |
-| `YangMillsTarget/Controls/BeforeQ42.lean` (namespace `YangMills.Controls.BeforeQ42`) | the 2026-11-29 edit (one connected two-point function) leaves the statement's meaning unchanged: `millennium_iff_beforeQ42`, against verbatim copies of the old definitions |
-| `YangMillsTarget/Controls/Support/ConstantLimit.lean` | lemmas used by the order-of-limits controls: constant insertions, separated configurations (`all_sep`, `timePair_separated`) and a bump test function (`bumpTest`) |
+| `TrivialAndFreeFail.lean` (`YangMills.Controls`) | `not_of_connected_zero`: a theory with vanishing connected two-point functions (the trivial theory, gauge-blind constant insertions) fails `IsYangMills`; `not_of_wick`: Wick polynomials of finitely many generalized free fields fail it |
+| `OrderOfLimits.lean` (`YangMills.Controls.OrderOfLimits`) | Target v3: the old (torus-first only) statement implies the new one; subsequence mutants fail; the two orders of limits really differ (`orders_differ`, `orders_differ_converse`); gauge-blind insertions fail Part B in both orders; finite-spacing changes and the volume-first proviso (with a counterexample showing it is needed) |
+| `ShortDistance.lean` (`YangMills.Controls.ShortDistance`) | Target v4: values of the stress-tensor structure `I_{ij,kl}(e_t)` and its zero trace; wrong amplitudes (`2 dim g/π⁴`, the `2⁸` slip) and wrong next-to-leading coefficients (`+102/121`, `−51/121`, `0`) are incompatible with the laws; a theory with vanishing connected two-point functions fails; v4 implies the previous version (`IsYangMills.toBase`) |
+| `ConnectedGroups.lean` (`YangMills.Controls.ConnectedGroups`; statements first, then proofs) | Target v2: SU(2) is connected (`su2Connected`); some simple group satisfies both hypotheses (`hypothesesSatisfiable`: non-vacuity); `{u ∈ U(2) : det u = ±1}` is simple and not connected, so the connectedness hypothesis excludes something (`connectednessRestricts`) |
+| `ClosedOF.lean` (`YangMills.Controls.ClosedOF`) | Target v5: the v4 statement implies v5 (`millennium_of_current`, against a verbatim copy of the old `closed`); `osConj` is the lattice Osterwalder–Seiler conjugate (`eval_osConj`); for a polynomial of definite reflection parity the new hypothesis follows from the old one (`pairing_of_parity`; spatial plaquettes `Re tr U_□`, `Im tr U_□`: `pairing_spatialPlaq`); the pairing ignores unimodular phases of the coefficients (`pairing_phase_invariant`); mutant `not_osConjNoBar` |
+| `BeforeQ42.lean` (`YangMills.Controls.BeforeQ42`) | the 2026-11-29 edit (one connected two-point function) leaves the statement's meaning unchanged: `millennium_iff_beforeQ42`, against verbatim copies of the old definitions. (The module name refers to an internal step of the development; the module holds the statement as it stood before the 2026-11-29 edit.) |
+| `Support/ConstantLimit.lean` | lemmas used by the order-of-limits controls: constant insertions, separated configurations (`all_sep`, `timePair_separated`) and a bump test function (`bumpTest`) |
 
 "Proved" here means: compiled from a fresh clone with no `sorry`, `#print axioms` showing only `propext`,
 `Classical.choice`, `Quot.sound`, and replayed by `leanchecker`. For this release (Target v5) the same Lean files
-passed that check in the working repository on 2026-12-05, and this repository's GitHub Actions workflow repeats the
-build, the axiom audit and `leanchecker` on every push (see the Actions tab); earlier rechecks are in `verify-logs/`.
+passed that check in the development repository on 2026-12-05, and this repository's GitHub Actions workflow repeats
+the build, the axiom audit and `leanchecker` on every push (see the Actions tab); earlier rechecks are in
+`verify-logs/`.
 
 ## Layout
+
+**Where this comes from.** The statement is developed in a private development repository, which holds much more
+than this release. This repository is a generated snapshot of the Target only. Some notes and logs here refer to
+files and names of the development repository that are not published (the plan, the session log, other notes, the
+bridge to Xi Yin's OSReconstruction, older names of the declarations); those references are left in place,
+unedited.
 
 | Module | What it is |
 |---|---|
@@ -91,19 +124,17 @@ unique invariant vacuum; W1 says the fields are tempered operator-valued distrib
 domain, with the vacuum cyclic; W2 is Poincaré covariance of the fields; W3 is local commutativity at spacelike
 separation.
 
-The Lean files are byte-identical to their sources in the working repository (the Lake project `ym-target/`)
+The Lean files are byte-identical to their sources in the development repository (its Lake project `ym-target/`)
 except for the first line (a comment naming the source file). The tool that generates this snapshot checks that.
-The working repository also keeps the statement under its older internal names (namespaces `YangMills.Clean`,
+The development repository also keeps the statement under its older internal names (namespaces `YangMills.Clean`,
 `YangMills.Audit`, `YangMills.O2`, ...), which its other proofs import; a comparison of the exported kernel terms
 (`verify-logs/q27-clean-names-2026-11-27.md`, and `verify-logs/q39-release-polish-2026-11-28.md` and
-`verify-logs/q42-readability-2026-11-28.md` for the later renames listed in [CHANGELOG.md](CHANGELOG.md)) shows that the two are the same declarations up
-to that renaming.
-Some notes refer to files and names of the working repository that are not published here (the plan, the session
-log, other notes, the bridge to Xi Yin's OSReconstruction, the older names above). Those references are left in
-place, unedited.
+`verify-logs/q42-readability-2026-11-28.md` for the later renames listed in [CHANGELOG.md](CHANGELOG.md)) shows that
+the two are the same declarations up to that renaming.
 
 Other files: `notes/` (the review notes of the Target, unedited except the redactions listed in TRANSPARENCY.md
-§8), `notes/scripts/` (the SymPy/NumPy scripts of the constants check), `verify-logs/` (recheck logs),
+§7; see `notes/README.md`), `notes/scripts/` (the SymPy/NumPy scripts of the constants checks), `verify-logs/`
+(recheck logs), `tools/` (the kernel-term comparison and the recheck script),
 [TRANSPARENCY.md](TRANSPARENCY.md), [CHANGELOG.md](CHANGELOG.md), [CREDITS.md](CREDITS.md) (credits and sources),
 [NOTICE](NOTICE), [LICENSE](LICENSE).
 

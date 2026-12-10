@@ -36,15 +36,15 @@
 |---|---|---|
 | [Lean 4](https://github.com/leanprover/lean4), Lake, `leanchecker` | prover, build tool, kernel replay | Apache-2.0 |
 | [Mathlib](https://github.com/leanprover-community/mathlib4) at `81a5d257` | every file builds on it | Apache-2.0 |
-| [OSReconstruction](https://github.com/xiyin137/OSreconstruction) (Xi Yin), `os-reconstruction/` at `cf0904e3` | compared with Part A, and a bridge proved in the working repository (Part A gives its Wightman record); not a dependency of this package, nothing copied | Apache-2.0 |
+| [OSReconstruction](https://github.com/xiyin137/OSreconstruction) (Xi Yin), `os-reconstruction/` at `cf0904e3` | compared with Part A, and a bridge proved in the development repository (not published) (Part A gives its Wightman record); not a dependency of this package, nothing copied | Apache-2.0 |
 | [gaussian-field](https://github.com/mrdouglasny/gaussian-field) (M. R. Douglas) | a dependency of OSReconstruction for that bridge; not used here | Apache-2.0 |
-| [lgt](https://github.com/mrdouglasny/lgt) (M. R. Douglas) | compared with the working repository's lattice files; nothing copied | Apache-2.0 |
-| L. Alpöge, E. Sussman, *Yang–Mills-LLM-experiment* (YM4 Lean statement), https://github.com/ethanwsussman/Yang--Mills-LLM-experiment (commit `3932084a`) | its statement was read and compared with the Target in the working repository | **no license file**: cited only; none of its code is included here |
+| [lgt](https://github.com/mrdouglasny/lgt) (M. R. Douglas) | compared with the development repository's lattice files; nothing copied | Apache-2.0 |
+| L. Alpöge, E. Sussman, *Yang–Mills-LLM-experiment* (YM4 Lean statement), https://github.com/ethanwsussman/Yang--Mills-LLM-experiment (commit `3932084a`) | its statement was read and compared with the Target in the development repository | **no license file**: cited only; none of its code is included here |
 
 ## Physics sources for the constants and the reviews
 
 All bibliographic data below (authors, title, journal, volume, year, first page) were checked against Crossref,
-INSPIRE, arXiv or the publisher on 2026-11-27 by an AI agent (five corrections made). How deeply each was read is in TRANSPARENCY.md §4. "From memory" means the reviewing agent cited it without
+INSPIRE, arXiv or the publisher on 2026-11-27 by an AI agent (five corrections made). How deeply each was read is in TRANSPARENCY.md §6. "From memory" means the reviewing agent cited it without
 re-reading it; those equation numbers are unverified.
 
 * M. Jamin, *The scalar gluonium correlator: large-β₀ and beyond*, JHEP 04 (2012) 099, arXiv:1202.1169. Read.
@@ -52,8 +52,8 @@ re-reading it; those equation numbers are unverified.
   231 (1994) 311 (free-field stress-tensor two-point function, `C_T`; bibliographic record verified; the result was
   used from general knowledge and the paper itself was not read for this release).
 * M. F. Zoller, K. G. Chetyrkin, JHEP 12 (2012) 119, arXiv:1209.1516 (a published perturbative result for the
-  stress-tensor correlator, matched against the leading law in Q28; eqs. (1.1), (3.4), (4.1) checked in the text
-  extraction in Q33).
+  stress-tensor correlator, matched against the leading law in the 2026-11-27 study of short-distance laws; eqs. (1.1), (3.4), (4.1) checked in the text
+  extraction in the reference check of 2026-11-27).
 * K. G. Chetyrkin, B. A. Kniehl, M. Steinhauser, Nucl. Phys. B 510 (1998) 61, hep-ph/9708255 (through Jamin).
 * A. L. Kataev, N. V. Krasnikov, A. A. Pivovarov, Nucl. Phys. B 198 (1982) 508; erratum hep-ph/9612326 (cited).
 * V. A. Novikov, M. A. Shifman, A. I. Vainshtein, V. I. Zakharov, *Are all hadrons alike?*, Nucl. Phys. B 191 (1981)
