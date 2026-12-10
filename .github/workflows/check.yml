@@ -1,0 +1,24 @@
+# Public CI of the Target snapshot: build, strict source scan, axiom audit, leanchecker (publish/recheck_snapshot.sh).
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          bash /tmp/elan-init.sh -y --default-toolchain none --no-modify-path
+      - name: Recheck (scan, build, axioms, leanchecker)
+        run: |
+          bash tools/recheck_snapshot.sh "$PWD" tools/AxAudit.lean | tee recheck.log
+          grep -q "SCAN_STRICT_HITS=0" recheck.log
+          grep -q "BUILD rc=0" recheck.log
+          ! grep -q "NONSTANDARD" recheck.log
+          grep -q "LEANCHECKER_FAILS=0" recheck.log
