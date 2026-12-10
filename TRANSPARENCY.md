@@ -46,6 +46,17 @@ the redactions in §7.
 * **A full human line-by-line review of the statement has not been done.**
 * **No outside expert has reviewed any part of it.** The questions prepared for experts are at the end of §3.
 
+**Partial positive control (development repository, not in this release).** It needs the OpenAI library. It shows
+that OpenAI's construction satisfies Part A, the Ward identity, the leading trace law and a Hermitian trace, for the
+statement as it stood before v4. It does not cover Part B (OpenAI's construction fails it), `NotWickOfFree`, the
+scalar clause or the v4 laws.
+
+**Earlier names of the declarations.** The development repository also keeps the statement under older internal
+names (namespaces `YangMills.Clean`, `YangMills.Audit`, `YangMills.O2`, ...), which its other proofs import. A
+comparison of the exported kernel terms shows that the two are the same declarations up to the renaming:
+`verify-logs/q27-clean-names-2026-11-27.md`, and for the later renames listed in [CHANGELOG.md](CHANGELOG.md),
+`verify-logs/q39-release-polish-2026-11-28.md` and `verify-logs/q42-readability-2026-11-28.md`.
+
 ## 3. Known gaps, and choices stronger or weaker than Jaffe–Witten
 
 The definition is **not equivalent** to Jaffe–Witten's problem. No review found a theory that passes `IsYangMills`

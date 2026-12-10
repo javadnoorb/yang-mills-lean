@@ -25,3 +25,6 @@ for the redactions listed in [TRANSPARENCY.md](../TRANSPARENCY.md) §7. Read the
 | 2026-11-27 | `review-ope-laws-adversarial-2026-11-27.md` | adversarial review of the two short-distance laws of Target v4; scripts `scripts/q29_*.py` |
 | 2026-11-27 | `check-references-2026-11-27.md` | check of every bibliographic reference |
 | 2026-11-27 | `review-target-v4-prepublication-2026-11-27.md` | pre-publication review of Target v4 as a whole; script `scripts/q32_checks.py` |
+
+The Jaffe–Witten comparison table inside the 2026-11-24 review is out of date: it predates the order of limits of
+v3, the laws of v4 and the change of v5. The current table is in [TRANSPARENCY.md](../TRANSPARENCY.md) §3.

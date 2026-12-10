@@ -1,5 +1,8 @@
 # YangMillsTarget: a Lean statement of the Yang–Mills existence and mass gap problem
 
+[![check](https://github.com/javadnoorb/yang-mills-lean/actions/workflows/check.yml/badge.svg)](https://github.com/javadnoorb/yang-mills-lean/actions/workflows/check.yml)
+(build, no `sorry`, standard axioms only, `leanchecker`, on every push)
+
 > **Status (read this first).**
 >
 > * **Nothing here is a proof of the mass gap, or progress towards one.** This repository contains a *statement*
@@ -23,6 +26,15 @@ is an attempt to write that question down precisely as a single Lean 4 definitio
 sanity controls that test whether parts of the definition mean what they should. It contains no proof of the
 problem, nor any part of one.
 
+The whole problem, as one Lean definition
+([`Statement.lean`](YangMillsTarget/Statement.lean#L504); the predicate
+[`IsYangMills`](YangMillsTarget/Statement.lean#L497) is where the content is):
+
+```lean
+def MillenniumYangMills : Prop :=
+  ∀ g : GaugeGroup, g.IsSimple → ConnectedSpace g.image → ∃ T : QFTCandidate, IsYangMills g T ∧ T.MassGap
+```
+
 Technically: one Lean 4 definition, `YangMills.MillenniumYangMills` (in `YangMillsTarget/Statement.lean`, called
 "the Target" in these documents), states that for every compact simple gauge group a quantum Yang–Mills theory
 exists on ℝ⁴ and has a mass gap. The hard part is saying what "is Yang–Mills" means; that is the predicate
@@ -40,12 +52,6 @@ exists on ℝ⁴ and has a mass gap. The hard part is saying what "is Yang–Mil
 Part B, not Part C, is what identifies Yang–Mills: free Maxwell fields meet the stress-tensor law, and Part C sees
 the gauge group only through `dim g`.
 
-and then
-
-```lean
-def MillenniumYangMills : Prop :=
-  ∀ g : GaugeGroup, g.IsSimple → ConnectedSpace g.image → ∃ T : QFTCandidate, IsYangMills g T ∧ T.MassGap
-```
 
 The definition is **not equivalent** to Jaffe–Witten's text. It is a *sufficient*, Wilson-lattice route: a
 construction by another route (another lattice action, other boundary conditions, a diagonal limit) would need a
@@ -53,9 +59,7 @@ universality theorem before it counts. It is stronger than Jaffe–Witten in som
 general operator product expansion is required, only two short-distance laws, for the stress tensor's two-point
 function and for its trace to next-to-leading order, plus the two-loop running of the bare coupling; and only the
 translation Ward identity is asked). The full list, and a requirement-by-requirement comparison table with
-Jaffe–Witten for the current version (Target v5), are in [TRANSPARENCY.md](TRANSPARENCY.md) §3. (The comparison
-table inside the 2026-11-24 review in `notes/` is out of date: it predates the order of limits of v3, the laws of v4
-and the change of v5.)
+Jaffe–Witten for the current version (Target v5), are in [TRANSPARENCY.md](TRANSPARENCY.md) §3.
 
 This is **Target v5** (2026-12-05): Target v4 plus one weakening of the completeness clause `closed` (the reflection
 pairing hypothesis). Version history: [CHANGELOG.md](CHANGELOG.md).
@@ -66,10 +70,7 @@ The controls are machine-checked theorems *about* the statement, showing that so
 They are consistency checks, not deep results.
 
 **All controls are negative or mutant controls, or consistency checks between clauses. This release contains no
-positive control: nothing in it shows that Parts A, B and C can be satisfied together.** In the private development
-repository (not in this release; it needs the OpenAI library) a partial positive control shows Part A, the Ward
-identity, the leading trace law and a Hermitian trace satisfied by OpenAI's construction, for the text before v4; it
-does not cover Part B (OpenAI's construction fails it), `NotWickOfFree`, the scalar clause or the v4 laws.
+positive control: nothing in it shows that Parts A, B and C can be satisfied together.**
 
 In brief, the controls show:
 
@@ -110,7 +111,7 @@ unedited.
 
 | Module | What it is |
 |---|---|
-| `YangMillsTarget/Wightman.lean` | gauge groups, Wightman theories (W0–W3); **copied unchanged** from the audited OpenAI submission (its `PublicTheory.lean`) |
+| `YangMillsTarget/Wightman.lean` | gauge groups, Wightman theories (W0–W3); **copied unchanged** from OpenAI's Yang–Mills Lean files (their `PublicTheory.lean`) |
 | `YangMillsTarget/WilsonLattice.lean` | the 4D periodic Wilson lattice and its continuum limits; the OpenAI file (its `PublicWilson.lean`) **with additions** (Target v3: `ConvergesVolumeFirst`, `LimitOrder`, `ConvergesIn`) |
 | `YangMillsTarget/Ingredients.lean` | the trace form and adjoint Casimir, two-loop running, Wick polynomials, Wilson-loop polynomials |
 | `YangMillsTarget/Continuation.lean` | `timeAxisPair` (two points on the time axis) and `Continuation.*` (the ordered tube of complex times and the maps into it, used by the analyticity fields): ten definitions of the OpenAI `ChallengeSpec.lean` with their bodies unchanged and new names |
@@ -126,11 +127,7 @@ separation.
 
 The Lean files are byte-identical to their sources in the development repository (its Lake project `ym-target/`)
 except for the first line (a comment naming the source file). The tool that generates this snapshot checks that.
-The development repository also keeps the statement under its older internal names (namespaces `YangMills.Clean`,
-`YangMills.Audit`, `YangMills.O2`, ...), which its other proofs import; a comparison of the exported kernel terms
-(`verify-logs/q27-clean-names-2026-11-27.md`, and `verify-logs/q39-release-polish-2026-11-28.md` and
-`verify-logs/q42-readability-2026-11-28.md` for the later renames listed in [CHANGELOG.md](CHANGELOG.md)) shows that
-the two are the same declarations up to that renaming.
+How the declarations relate to their earlier internal names is recorded in [TRANSPARENCY.md](TRANSPARENCY.md) §2.
 
 Other files: `notes/` (the review notes of the Target, unedited except the redactions listed in TRANSPARENCY.md
 §7; see `notes/README.md`), `notes/scripts/` (the SymPy/NumPy scripts of the constants checks), `verify-logs/`
