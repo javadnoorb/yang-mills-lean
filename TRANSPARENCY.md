@@ -9,7 +9,7 @@ statement below can be checked against them.
 
 * **A personal learning project.** The maintainer started it in November 2026 to learn the physics and the
   mathematics behind the Yang–Mills problem, beginning with an audit of the OpenAI Yang–Mills Lean submission
-  (§4). The maintainer is not a specialist in quantum field theory, constructive field theory or Lean.
+  (§4). No specialist in constructive quantum field theory has reviewed it (§3).
 * **Written by AI agents, under the maintainer's direction.** The statement text, the Lean code, the controls, the
   reviews and these documents were drafted by AI agents: Claude Code (Anthropic's agentic coding tool) running
   Anthropic's Claude models. A coordinating agent session wrote or reviewed each statement; separate agent

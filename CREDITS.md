@@ -5,7 +5,7 @@
 * **AI agents** (Claude Code, running Anthropic's Claude models) drafted the statement, the Lean code, the
   controls, the reviews and these documents, under the maintainer's direction. Details: [TRANSPARENCY.md](TRANSPARENCY.md).
 * **javadnoorb** (maintainer) directed the work, made the decisions recorded in TRANSPARENCY.md and CHANGELOG.md,
-  and is responsible for errors. The maintainer is not an expert in the field.
+  and is responsible for errors.
 
 ## The problem
 

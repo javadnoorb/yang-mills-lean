@@ -1,8 +1,8 @@
 # YangMillsTarget: a Lean statement of the Yang–Mills existence and mass gap problem
 
 > **Status (read this first).** This is a personal learning project. The statement and all Lean code here were
-> drafted by AI agents (Claude Code, running Anthropic's Claude models) under the direction of the maintainer, who
-> is not an expert in the field. The statement went through several adversarial reviews, **all of them by AI
+> drafted by AI agents (Claude Code, running Anthropic's Claude models) under the direction of the maintainer. The
+> statement went through several adversarial reviews, **all of them by AI
 > agents**; every review, including the ones that found errors, is published here (`notes/`, summarized in
 > [TRANSPARENCY.md](TRANSPARENCY.md)). The maintainer approved each change to the statement, but **a full human
 > line-by-line review has not been done**, and **no outside expert has reviewed it**. The Lean kernel checks the
