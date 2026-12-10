@@ -17,7 +17,7 @@ jobs:
           bash /tmp/elan-init.sh -y --default-toolchain none --no-modify-path
       - name: Recheck (scan, build, axioms, leanchecker)
         run: |
-          bash tools/recheck_snapshot.sh "$PWD" tools/AxAudit.lean | tee recheck.log
+          bash tools/recheck_snapshot.sh "$PWD" tools/AxAudit.lean.in | tee recheck.log
           grep -q "SCAN_STRICT_HITS=0" recheck.log
           grep -q "BUILD rc=0" recheck.log
           ! grep -q "NONSTANDARD" recheck.log
