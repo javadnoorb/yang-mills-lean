@@ -4,7 +4,7 @@ title: "YangMillsTarget: a Lean statement of the Yang–Mills existence and mass
 type: software
 authors:
   - alias: javadnoorb
-version: "Target v5"
+version: "Target v6"
 date-released: "2026-12-10"
 repository-code: "https://github.com/javadnoorb/yang-mills-lean"
 license: Apache-2.0
