@@ -1,0 +1,73 @@
+import Positive
+import YMStrongGap
+/-! Axiom audit of the strong-coupling lattice package, group B: clustering and everything that imports it
+(not part of the snapshot's libraries; run by recheck_snapshot.sh). Group A (AxAuditLatticeA.lean.in) covers the
+area law; AreaLaw and Clustering declare the same auxiliary names, so they cannot be imported in one file.
+For EVERY constant declared in one of the modules listed below: collect its axioms; any axiom other than
+propext, Classical.choice, Quot.sound is reported as NONSTANDARD (sorryAx included). Every theorem is listed with
+its axioms. -/
+open Lean Elab Command
+
+elab "#ym_axiom_audit_lattice_b" : command => do
+  let env ← getEnv
+  let std : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
+  let mods : Array Name := #[`ChallengeSpec, `StrongSpec, `StrongSpec2, `YMGapSpec, `Counting, `Animals,
+    `StrongCoupling, `Clustering, `LatticeGap, `Transfer, `Gns, `Volume, `LatticeSpectralGap, `PositiveSpec,
+    `PositiveCone, `Positive, `YMStrongGap]
+  let mut nConst := 0
+  let mut nThm := 0
+  let mut nBad := 0
+  let mut seen : Array Name := #[]
+  for i in [0:env.header.moduleNames.size] do
+    let mod := env.header.moduleNames[i]!
+    unless mods.contains mod do continue
+    seen := seen.push mod
+    let data := env.header.moduleData[i]!
+    logInfo m!"MODULE {mod}: {data.constNames.size} constants"
+    for n in data.constNames do
+      let some ci := env.find? n | continue
+      nConst := nConst + 1
+      let axs ← collectAxioms n
+      let bad := axs.filter (fun a => !std.contains a)
+      if !bad.isEmpty then
+        nBad := nBad + 1
+        logInfo m!"NONSTANDARD {mod} {n}: {bad}"
+      if ci matches .thmInfo _ then
+        nThm := nThm + 1
+        unless n.isInternal do
+          logInfo m!"AX {mod} {n}: {axs}"
+  for m in mods do
+    unless seen.contains m do logError m!"MODULE MISSING {m}"
+  logInfo m!"AXIOM_AUDIT_LATTICE_B modules={seen.size} constants={nConst} theorems={nThm} nonstandard={nBad}"
+
+#ym_axiom_audit_lattice_b
+
+-- The headline statements: the theorems prove the stated Props (statement match), then their axioms.
+open YangMills.Strong in
+example : StrongCouplingClustering := strongCouplingClustering
+open YangMills.Strong in
+example : TransferPositive := transferPositive
+open YangMills.Strong in
+example : StrongCouplingPositiveGap := strongCouplingPositiveGap
+open YangMills.Targets in
+example : ∀ g, YMStrongCouplingGap g := ymStrongCouplingGap
+-- Clustering, the mass, the infinite-volume limit.
+#print axioms YangMills.Strong.strongCouplingClustering
+#print axioms YangMills.Strong.timeClustering
+#print axioms YangMills.Strong.mass_lower_bound
+#print axioms YangMills.Strong.infinite_volume_limit
+#print axioms YangMills.Strong.expectation_cauchy
+-- Reflection positivity, the transfer operator, the spectral gap.
+#print axioms YangMills.Strong.reflection_positivity
+#print axioms YangMills.Strong.transfer_decay
+#print axioms YangMills.Strong.gap_of_decay
+#print axioms YangMills.Strong.transfer_gap_of_limit
+#print axioms YangMills.Strong.spectral_gap_of_expectations
+#print axioms YangMills.Strong.strongCouplingSpectralGap
+#print axioms YangMills.Strong.link_rp_finite
+#print axioms YangMills.Strong.transferPositive
+#print axioms YangMills.Strong.strongCouplingPositiveGap
+#print axioms YangMills.Targets.ymStrongCouplingGap
+-- Controls: clustering at β = 0; a transfer operator exists at β = 0 (non-vacuity of transfer_gap_of_limit).
+#print axioms YangMills.Strong.clustering_at_beta_zero
+#print axioms YangMills.Strong.transferLimit_zero

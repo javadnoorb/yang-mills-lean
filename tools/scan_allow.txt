@@ -1,0 +1,6 @@
+# Exact lines (file:line text) that the strict source scan of recheck_snapshot.sh may match. Each is a comment that
+# mentions a forbidden word ("no `sorry`"); any other match fails the scan. Lines starting with # are ignored.
+Lattice/StrongCoupling.lean:## Proved here (no `sorry`, no axioms beyond the three standard ones)
+Lattice/Transfer.lean:## Proved (no `sorry`, no axioms beyond `propext`, `Classical.choice`, `Quot.sound`)
+Lattice/Gns.lean:## Proved (no `sorry`; axioms: `propext`, `Classical.choice`, `Quot.sound`)
+Lattice/Volume.lean:## Proved (no `sorry`, no axioms beyond `propext`, `Classical.choice`, `Quot.sound`)

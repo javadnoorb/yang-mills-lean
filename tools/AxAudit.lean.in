@@ -62,4 +62,33 @@ example : YangMills.Controls.ConnectedGroups.ConnectednessRestricts :=
 #print axioms YangMills.Controls.ShortDistance.traceNLO_half_mutant
 #print axioms YangMills.Controls.ShortDistance.traceNLO_sign_mutant
 #print axioms YangMills.Controls.ShortDistance.traceNLO_zero_mutant
-#print axioms YangMills.Controls.ShortDistance.IsYangMills.toBase
+#print axioms YangMills.Controls.ShortDistance.isYangMillsV5_toBase
+#print axioms YangMills.Controls.ShortDistance.millennium_imp_base
+
+-- Target v6 (2026-12-10): the frozen v5 copy and the comparisons, and the controls of the three changes.
+#print axioms YangMills.QFTCandidate.notWickTheory_of_notWickOfFree
+#print axioms YangMills.Controls.not_partC_of_connected_zero
+#print axioms YangMills.Controls.V5.stressAndInteractionNoRotation_of_v5
+#print axioms YangMills.Controls.V5.stressAndInteraction_toNoRotation
+#print axioms YangMills.Controls.V5.stressAndInteraction_of_v5Rot
+#print axioms YangMills.Controls.V5.stressAndInteraction_congr
+#print axioms YangMills.Controls.V5.isYangMills_of_v5Rot
+#print axioms YangMills.Controls.V5.isYangMills_of_v5Rot_presentation
+#print axioms YangMills.Controls.V5.millennium_of_v5Rot
+#print axioms YangMills.Controls.V5.millenniumV5_of_v5Rot
+#print axioms YangMills.Controls.NotWickV6.notWickTheoryOfNotWickOfFree
+#print axioms YangMills.Controls.NotWickV6.v5ImpV6PartC
+#print axioms YangMills.Controls.NotWickV6.notOfWickV6
+#print axioms YangMills.Controls.NotWickV6.not_mutantNoLog
+#print axioms YangMills.Controls.WardRotationV6.toNoRotation
+#print axioms YangMills.Controls.Representations.notTraceSees_of_outer
+#print axioms YangMills.Controls.Representations.notSwapSU2Pm
+#print axioms YangMills.Controls.Representations.isYangMillsCongr
+example : YangMills.Controls.NotWickV6.NotWickTheoryOfNotWickOfFree :=
+  YangMills.Controls.NotWickV6.notWickTheoryOfNotWickOfFree
+example : YangMills.Controls.NotWickV6.V5ImpV6PartC := YangMills.Controls.NotWickV6.v5ImpV6PartC
+example : YangMills.Controls.NotWickV6.NotOfWickV6 := YangMills.Controls.NotWickV6.notOfWickV6
+example : ¬ YangMills.Controls.NotWickV6.MutantNoLog := YangMills.Controls.NotWickV6.not_mutantNoLog
+example : YangMills.Controls.WardRotationV6.ToNoRotation := YangMills.Controls.WardRotationV6.toNoRotation
+example : YangMills.Controls.Representations.NotSwapSU2Pm := YangMills.Controls.Representations.notSwapSU2Pm
+example : YangMills.Controls.Representations.IsYangMillsCongr := YangMills.Controls.Representations.isYangMillsCongr

@@ -1,4 +1,5 @@
-# Public CI of the Target snapshot: build, strict source scan, axiom audit, leanchecker (publish/recheck_snapshot.sh).
+# Public CI of the snapshot (the Target and the strong-coupling lattice package): build, strict source scan, axiom
+# audit, leanchecker (tools/recheck_snapshot.sh).
 name: check
 on:
   push:
@@ -8,7 +9,7 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - name: Install elan
@@ -17,8 +18,13 @@ jobs:
           bash /tmp/elan-init.sh -y --default-toolchain none --no-modify-path
       - name: Recheck (scan, build, axioms, leanchecker)
         run: |
-          bash tools/recheck_snapshot.sh "$PWD" tools/AxAudit.lean.in | tee recheck.log
+          bash tools/recheck_snapshot.sh "$PWD" tools/AxAudit.lean.in tools/AxAuditLatticeA.lean.in \
+            tools/AxAuditLatticeB.lean.in | tee recheck.log
           grep -q "SCAN_STRICT_HITS=0" recheck.log
           grep -q "BUILD rc=0" recheck.log
+          grep -q "AXIOM_FILE_FAILS=0" recheck.log
+          grep -q "AXIOM_AUDIT constants=" recheck.log
+          grep -q "AXIOM_AUDIT_LATTICE_A modules=8 " recheck.log
+          grep -q "AXIOM_AUDIT_LATTICE_B modules=17 " recheck.log
           ! grep -q "NONSTANDARD" recheck.log
           grep -q "LEANCHECKER_FAILS=0" recheck.log

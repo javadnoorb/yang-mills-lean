@@ -1,0 +1,55 @@
+import LatticeAreaLaw
+/-! Axiom audit of the strong-coupling lattice package, group A: the area law (not part of the snapshot's
+libraries; run by recheck_snapshot.sh). AreaLaw and Clustering declare the same auxiliary names, so they cannot be
+imported in one file: group B (AxAuditLatticeB.lean.in) covers Clustering and the modules that import it.
+For EVERY constant declared in one of the modules listed below: collect its axioms; any axiom other than
+propext, Classical.choice, Quot.sound is reported as NONSTANDARD (sorryAx included). Every theorem is listed with
+its axioms. -/
+open Lean Elab Command
+
+elab "#ym_axiom_audit_lattice_a" : command => do
+  let env ← getEnv
+  let std : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
+  let mods : Array Name := #[`ChallengeSpec, `StrongSpec, `StrongSpec2, `Counting, `Animals, `StrongCoupling,
+    `AreaLaw, `LatticeAreaLaw]
+  let mut nConst := 0
+  let mut nThm := 0
+  let mut nBad := 0
+  let mut seen : Array Name := #[]
+  for i in [0:env.header.moduleNames.size] do
+    let mod := env.header.moduleNames[i]!
+    unless mods.contains mod do continue
+    seen := seen.push mod
+    let data := env.header.moduleData[i]!
+    logInfo m!"MODULE {mod}: {data.constNames.size} constants"
+    for n in data.constNames do
+      let some ci := env.find? n | continue
+      nConst := nConst + 1
+      let axs ← collectAxioms n
+      let bad := axs.filter (fun a => !std.contains a)
+      if !bad.isEmpty then
+        nBad := nBad + 1
+        logInfo m!"NONSTANDARD {mod} {n}: {bad}"
+      if ci matches .thmInfo _ then
+        nThm := nThm + 1
+        unless n.isInternal do
+          logInfo m!"AX {mod} {n}: {axs}"
+  for m in mods do
+    unless seen.contains m do logError m!"MODULE MISSING {m}"
+  logInfo m!"AXIOM_AUDIT_LATTICE_A modules={seen.size} constants={nConst} theorems={nThm} nonstandard={nBad}"
+
+#ym_axiom_audit_lattice_a
+
+-- The headline statements: the theorems prove the stated Props (statement match), then their axioms.
+open YangMills.Strong in
+example : StrongCouplingAreaLaw := strongCouplingAreaLaw
+open YangMills.Strong in
+example : UniformAreaLaw := uniformAreaLaw
+#print axioms YangMills.Strong.strongCouplingAreaLaw
+#print axioms YangMills.Strong.uniformAreaLaw
+-- Controls: the statements hold at β = 0 (not vacuous there); the centre selection rules.
+#print axioms YangMills.Strong.uniformAreaLaw_at_beta_zero
+#print axioms YangMills.Strong.rectangle_expectation_eq_zero_of_beta_zero
+#print axioms YangMills.Strong.polyakov_expectation_eq_zero
+#print axioms YangMills.Strong.loop_expectation_eq_zero
+#print axioms YangMills.Strong.animalBound_of_degree

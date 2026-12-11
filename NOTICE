@@ -27,6 +27,10 @@ module names of this package.
                                        OPEComplexTimes, OPESpacePoints, orderedTube, complexShift, imaginaryTimes,
                                        spatialPoints, tensorTest), renamed on 2026-11-28 (timeAxisPair,
                                        Continuation.EuclideanPoint, ...), with a new header comment
+  Lattice/ChallengeSpec.lean         = its ChallengeSpec.lean, unchanged except the import line (its
+                                       `import PublicWilson` became `import YangMillsTarget.WilsonLattice`);
+                                       imported by the strong-coupling lattice package (added 2026-12-10); one
+                                       comment line was added at the top (naming the source file)
 
 The NOTICE file of that repository states, for these files:
 

@@ -6,7 +6,29 @@ approved by the maintainer with the diff shown. Every review was done by AI agen
 notes (`notes/`, see `notes/README.md`) and recheck logs (`verify-logs/`). A "recheck" below means a fresh-clone
 recheck: source scan, build, `#print axioms` showing only the three standard axioms, and `leanchecker`.
 
-## This release: Target v6, 2026-12-10 (approved by the maintainer, 2026-12-10; current)
+## Added 2026-12-10: the strong-coupling lattice package (the Target unchanged)
+
+Released with the maintainer's approval (2026-12-10). The Target (`Statement.lean`) and its controls are unchanged.
+
+* **New Lake library `Lattice`** (folder `Lattice/`, 19 modules): machine-checked proofs of the classical
+  strong-coupling results of Wilson lattice gauge theory at fixed lattice spacing and small β (Osterwalder–Seiler
+  1978; Seiler, LNP 159): the area law, exponential clustering, decay in time, site and link reflection positivity,
+  the infinite-volume limit, and a positive infinite-volume transfer matrix with a spectral gap `≥ −log(cβ)` in
+  lattice units; plaquette correlations decay exponentially. README, "Proved: strong-coupling lattice gauge theory",
+  says what each theorem states and what it does not (nothing about the continuum limit or the problem the Target
+  states). The files were written in the development repository in November 2026 (comments last edited on
+  2026-11-30) and are published byte-identical except the first line. Four statement files come with them because
+  the lattice files import them (`ChallengeSpec.lean` from the OpenAI submission, unchanged except its import;
+  `StrongSpec.lean`, `StrongSpec2.lean`, `YMGapSpec.lean`); their open `Prop`s are not claimed.
+* **Checks.** The public workflow now also builds `Lattice`, scans its sources (four comment lines that say "no
+  `sorry`" are listed in `tools/scan_allow.txt`), audits the axioms of every constant in two import groups
+  (`tools/AxAuditLatticeA.lean.in`, `tools/AxAuditLatticeB.lean.in`) and runs `leanchecker` on every module.
+* **Fix to the axiom audit of the Target.** `tools/AxAudit.lean.in` still named a v5 control removed in v6
+  (`ShortDistance.IsYangMills.toBase`), so its `#print axioms` list stopped with an error (the per-constant audit
+  before it ran and was clean); it is replaced by the v6 list (the v5 comparison `isYangMillsV5_toBase` and the v6
+  controls), and the workflow now fails if an audit file does not compile.
+
+## Target v6, 2026-12-10 (approved by the maintainer, 2026-12-10; current)
 
 Three changes of `IsYangMills`, approved together with the diff shown. `MillenniumYangMills` itself reads as before.
 

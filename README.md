@@ -16,6 +16,11 @@
 >   shown, but **a full human line-by-line review has not been done**, and **no outside expert has reviewed it**.
 > * **What the machine checks.** The Lean kernel checks the proofs of the controls (sanity theorems about the
 >   statement). It cannot check that the statement means what its documentation says.
+> * **Also here: proofs of classical lattice results** (the `Lattice/` folder, added 2026-12-10). They are
+>   machine-checked proofs of known strong-coupling theorems about Wilson lattice gauge theory at a *fixed* lattice
+>   spacing and *small* β (Osterwalder–Seiler 1978). They say nothing about the continuum limit, so they are not a
+>   proof, or a part of a proof, of the problem stated here. See
+>   [Proved: strong-coupling lattice gauge theory](#proved-strong-coupling-lattice-gauge-theory).
 
 ## What this is
 
@@ -24,7 +29,8 @@ compact simple gauge group, quantum Yang–Mills theory exists on four-dimension
 rigorous quantum field theory) and has a mass gap: its lightest particle has strictly positive mass. This repository
 is an attempt to write that question down precisely as a single Lean 4 definition, together with machine-checked
 sanity controls that test whether parts of the definition mean what they should. It contains no proof of the
-problem, nor any part of one.
+problem, nor any part of one. Separately, it contains machine-checked proofs of classical results on lattice gauge
+theory at strong coupling (below); those are results about the lattice model, not about the problem.
 
 The whole problem, as one Lean definition
 ([`Statement.lean`](YangMillsTarget/Statement.lean#L595); the predicate
@@ -120,13 +126,100 @@ byte-identical; the control files differ only in comments), and this repository'
 the build, the axiom audit and `leanchecker` on every push (see the Actions tab); earlier rechecks are in
 `verify-logs/`.
 
+## Proved: strong-coupling lattice gauge theory
+
+The `Lattice/` folder (Lake library `Lattice`) holds machine-checked proofs of the classical strong-coupling
+theorems of Wilson's lattice gauge theory (K. Osterwalder and E. Seiler, *Gauge field theories on a lattice*, Ann.
+Phys. 110 (1978) 440; E. Seiler, *Gauge Theories as a Problem of Constructive Quantum Field Theory and Statistical
+Mechanics*, Lecture Notes in Physics 159, Springer, 1982). These are known results, proved in the late 1970s; what is new here is only that a computer has checked a proof of them, line by line, from the axioms of Lean and
+Mathlib.
+
+**The setting.** Space-time is replaced by a four-dimensional periodic grid of side `l` (the torus `(ℤ/l)⁴`, at a
+fixed lattice spacing). A gauge field puts a matrix of the gauge group on every link of the grid; the gauge group is
+any closed subgroup of the unitary group `U(N)` (SU(2), SU(3), U(1), ...). The Wilson action adds
+`1 − Re tr(U_p)/N` over all plaquettes `p` (the unit squares; `U_p` is the product of the four link matrices around
+`p`), and the probability law of the field is `exp(−β · action)` times the product of the Haar measure over the links,
+normalized. `β` is the inverse coupling: **small β is strong coupling**. The Wilson law and the lattice are those of
+`YangMillsTarget/WilsonLattice.lean`, the same definitions the Target uses in Part B.
+
+**What is proved.** In every statement the constants are explicit (if crude) numbers that do not depend on the
+lattice size `l`; most do not depend on the gauge group either.
+
+| Result (file: theorem) | What it says |
+|---|---|
+| **Area law** (`LatticeAreaLaw.lean`: `strongCouplingAreaLaw`, `uniformAreaLaw`) | For a gauge group whose centre acts nontrivially (it contains a scalar matrix `ω·1`, `ω ≠ 1`, as SU(N) and U(N) do), there are `β₀, c, K > 0` such that for `0 ≤ β ≤ β₀`, every lattice size and every `R × S` rectangular Wilson loop with `2R, 2S ≤ l`: \|⟨tr W(R × S)⟩\| ≤ `K (cβ)^(R·S)`. For `cβ < 1` this is decay exponential in the **area** `R·S` of the loop (confinement, in Wilson's sense, at strong coupling). The uniform version takes `β₀, c, K` independent of the group (bound `N·K (cβ)^(R·S)`). |
+| **Exponential clustering** (`LatticeGap.lean`: `strongCouplingClustering`) | There are universal `β₀, c, K > 0` such that for every gauge group, every probability measure on it as single-link measure, every lattice size and `0 ≤ β ≤ β₀`: if `A` and `B` are bounded measurable functions of the links in finite sets `S_A`, `S_B` that are at distance at least `d`, then \|⟨AB⟩ − ⟨A⟩⟨B⟩\| ≤ `K·|S_A|·‖A‖·‖B‖·(cβ)^d`. Correlations decay exponentially with distance. |
+| **Decay in time; a lower bound on the mass** (`Transfer.lean`: `timeClustering`, `mass_lower_bound`) | The same in the time separation alone: connected correlations decay at least like `exp(−m·t)` with `m = −log(cβ) > 0`, uniformly in the lattice size. |
+| **Reflection positivity** (`Transfer.lean`: `reflection_positivity`; `Positive.lean`: `link_rp_finite`) | The two Osterwalder–Seiler positivity properties of the Wilson action on the lattice of side `2m`: for the reflection through a plane of sites (every real β), and for the reflection through a plane that cuts the time links (β ≥ 0, Haar measure). They are what makes a lattice theory a quantum theory with a Hilbert space and a positive transfer matrix. |
+| **Infinite-volume limit** (`Volume.lean`: `infinite_volume_limit`, `expectation_cauchy`) | For `0 ≤ β ≤ β₀`, the expectation of every local observable converges as the lattice size `l → ∞`, at an explicit exponential rate; so do the reflection-positivity forms that define the transfer matrix. |
+| **Spectral gap of the transfer matrix** (`LatticeSpectralGap.lean`: `strongCouplingSpectralGap`; `Positive.lean`: `transferPositive`, `strongCouplingPositiveGap`; `Transfer.lean`: `transfer_gap_of_limit`) | For `0 ≤ β ≤ β₀` (universal `β₀ > 0`, `cβ₀ < 1`) and every gauge group: the infinite-volume theory has a Hilbert space with a vacuum vector `Ω` and a transfer matrix `T` (one lattice time step; built from the limits above by the GNS construction), with `T` self-adjoint, `0 ≤ T`, `‖T‖ ≤ 1`, `TΩ = Ω`, and `‖Tw‖ ≤ cβ‖w‖` for every `w ⊥ Ω`. So the spectrum of `T` away from the vacuum lies in `[0, cβ]`: the lattice Hamiltonian `−log T` has a gap of at least `−log(cβ) > 0` above the vacuum, **in lattice units**. Every transfer matrix that reproduces the limits has this gap, not only the one constructed. |
+| **Plaquette correlations** (`YMStrongGap.lean`: `ymStrongCouplingGap`) | For every gauge group and small β, the connected correlation of two plaquette traces decays exponentially in their distance, uniformly in the lattice size (the statement `YMStrongCouplingGap` of `YMGapSpec.lean`). |
+
+**What it does NOT say.**
+
+* **Nothing about the continuum.** Everything is at a fixed lattice spacing. The continuum limit of Yang–Mills
+  theory needs β → ∞ (weak coupling, asymptotic freedom), where the gap in lattice units must shrink to zero; these
+  results hold only for β below a small β₀ and degenerate at `β = 1/c`. Nothing controls the theory between β₀ and
+  ∞; for SU(2) and SU(3) in four dimensions no proof excludes a phase transition there. These theorems are therefore
+  **not** a proof of the mass gap problem stated in this repository, nor a step of one; they are not used by the
+  Target and say nothing about `IsYangMills` or `MillenniumYangMills`.
+* **Only upper bounds.** The area law bounds the Wilson loop from above (it gives a positive string tension); the
+  gap is a lower bound on the mass. No lower bound on correlations is proved, so nothing excludes an infinite mass
+  (at β = 0 the mass is infinite).
+* **The setting is restricted:** a cubic periodic lattice in four dimensions, the Wilson action, the defining
+  representation (the area law needs the centre condition; for groups such as SO(3) it is expected to fail for large
+  loops at β > 0, where a perimeter law is expected), `β ≥ 0`, and the crude constants of the proof (the β₀ obtained is far below the values used in
+  simulations).
+
+**How it was proved.** The proofs do not transcribe Osterwalder–Seiler. They use that for `β ≥ 0` every term of the
+high-temperature (polymer) expansion is nonnegative, so a partial sum is at most the full sum; this replaces the
+convergent cluster expansion in all the upper bounds (area law, clustering, and the infinite-volume limit, where two
+copies of the system are compared on one torus). The lattice-animal count (connected sets of plaquettes) is proved
+for any graph of bounded degree. The infinite-volume transfer matrix is built by the GNS construction from the
+limits of the reflection-positivity forms; its positivity comes from link reflection positivity, proved without
+gauge fixing by writing each crossing link as `h k⁻¹` with independent Haar variables. Each file's header explains
+its proof and, under "Attack on the statements", the choices in the statements and why they are not vacuous.
+
+**Sanity controls.** At β = 0 the statements are checked not to be vacuous: the uniform area law holds there with
+`K = 1` (the expectation is exactly zero for `R·S ≥ 1`, and the bound is the trace `N` for the degenerate loop;
+`uniformAreaLaw_at_beta_zero`), clustering holds with bound 0 (`clustering_at_beta_zero`), and an infinite-volume
+transfer matrix exists at β = 0 (`transferLimit_zero`, proved independently of the strong-coupling limit). The
+headers explain why the hypotheses are needed (`2R, 2S ≤ l`: a loop that wraps the torus does not obey the bound; the
+centre condition; left invariance of the single-link measure for positivity: a counterexample without it is
+recorded in `PositiveSpec.lean`). There are no Lean-proved mutants (false variants shown false) for these
+statements yet.
+
+**Statements stated but not proved in this form.** `Transfer.lean` also states two hypotheses,
+`StrongCouplingTransferOperator` and `LinkReflectionPositivity`, as `def … : Prop` with the comment "not proved
+here". Their content was proved later in other files in a slightly different form (`strongCouplingPositiveGap`,
+`link_rp_finite`, which also assume the single-link measure is invariant under inversion, as the Haar measure of a
+compact group is); the two `Prop`s themselves are not proved.
+
+**Files that come with it.** The lattice files import four statement files of the development repository, included
+unchanged because Lean needs them: `ChallengeSpec.lean` (the public statement `JointExistence` of the OpenAI
+submission, unchanged except its import line; see [NOTICE](NOTICE)), `StrongSpec.lean` and `StrongSpec2.lean` (stronger variants of that
+statement written during the audit of the OpenAI submission; the lattice files use only `rectangle` and
+`GaugeGroup.CentreActs` from them), and `YMGapSpec.lean` (statements about the lattice gap at *every* coupling).
+**Every `def … : Prop` in these four files other than `YMStrongCouplingGap` is an open statement: nothing here proves
+it**, and some (the scaling gap `YMScalingGap`, `LatticeScalingGap`) are open research problems.
+
+**How it was checked.** The same check as the controls: compiled from a fresh copy with no `sorry`, every constant
+audited (`#print axioms` showing only `propext`, `Classical.choice`, `Quot.sound`), and every module replayed by
+`leanchecker`. In the development repository the full check of every constant and module passed on 2026-11-29; the
+files have changed since only in comments, and they were rebuilt and partly rechecked against Target v6 on
+2026-12-10. This repository's workflow repeats the build, the axiom audit (`tools/AxAuditLatticeA.lean.in`,
+`tools/AxAuditLatticeB.lean.in`; AreaLaw and Clustering declare the same auxiliary names, so they are audited in two
+groups) and `leanchecker` on every push. The statements were reviewed only by AI agents (see
+[TRANSPARENCY.md](TRANSPARENCY.md) §8).
+
 ## Layout
 
 **Where this comes from.** The statement is developed in a private development repository, which holds much more
-than this release. This repository is a generated snapshot of the Target only. Some notes and logs here refer to
-files and names of the development repository that are not published (the plan, the session log, other notes, the
-bridge to Xi Yin's OSReconstruction, older names of the declarations); those references are left in place,
-unedited.
+than this release. This repository is a generated snapshot of the Target and of the strong-coupling lattice
+package. Some notes, logs and Lean comments here refer to files and names of the development repository that are
+not published (the plan, the session log, other notes, the bridge to Xi Yin's OSReconstruction, older names of the
+declarations; in `Lattice/`, its `PLAN.md`, review notes and other Lean files such as `Decouple.lean`); those
+references are left in place, unedited.
 
 | Module | What it is |
 |---|---|
@@ -136,6 +229,13 @@ unedited.
 | `YangMillsTarget/Continuation.lean` | `timeAxisPair` (two points on the time axis) and `Continuation.*` (the ordered tube of complex times and the maps into it, used by the analyticity fields): ten definitions of the OpenAI `ChallengeSpec.lean` with their bodies unchanged and new names |
 | `YangMillsTarget/Statement.lean` | **the Target**: `QFTCandidate`, `WilsonLatticeOrigin`, `IsYangMills`, `MassGap`, `MillenniumYangMills` (namespace `YangMills`) |
 | `YangMillsTarget/Controls/…` | the controls above |
+| `Lattice/StrongCoupling.lean`, `Counting.lean`, `Animals.lean` | the strong-coupling statements, the high-temperature expansion, the centre selection rules; the lattice-animal count |
+| `Lattice/AreaLaw.lean`, `LatticeAreaLaw.lean` | the area law |
+| `Lattice/Clustering.lean`, `LatticeGap.lean` | exponential clustering |
+| `Lattice/Transfer.lean`, `Volume.lean`, `Gns.lean`, `LatticeSpectralGap.lean` | reflection positivity, decay in time, the infinite-volume limit, the transfer matrix and its spectral gap |
+| `Lattice/PositiveSpec.lean`, `PositiveCone.lean`, `Positive.lean` | link reflection positivity, positivity of the transfer matrix |
+| `Lattice/YMGapSpec.lean`, `YMStrongGap.lean` | plaquette correlations at strong coupling (and open statements about the gap at every coupling) |
+| `Lattice/ChallengeSpec.lean`, `StrongSpec.lean`, `StrongSpec2.lean` | statement files the lattice files import (`ChallengeSpec.lean` from the OpenAI submission, unchanged); their open `Prop`s are not claimed |
 
 Conventions. `GaugeGroup.n` is an index shift: the group consists of `(n+1)×(n+1)` unitary matrices (so `n = 1` is
 a subgroup of U(2)). `GaugeGroup.image` is the group itself, a closed subgroup of that unitary group (the name comes
@@ -144,13 +244,14 @@ unique invariant vacuum; W1 says the fields are tempered operator-valued distrib
 domain, with the vacuum cyclic; W2 is Poincaré covariance of the fields; W3 is local commutativity at spacelike
 separation.
 
-The Lean files are byte-identical to their sources in the development repository (its Lake project `ym-target/`)
-except for the first line (a comment naming the source file). The tool that generates this snapshot checks that.
+The Lean files are byte-identical to their sources in the development repository (its Lake project `ym-target/`;
+for `Lattice/`, its folders `lattice/`, `decouple/` and `targets/`, with the same module names) except for the
+first line (a comment naming the source file). The tool that generates this snapshot checks that.
 How the declarations relate to their earlier internal names is recorded in [TRANSPARENCY.md](TRANSPARENCY.md) §2.
 
 Other files: `notes/` (the review notes of the Target, unedited except the redactions listed in TRANSPARENCY.md
 §7; see `notes/README.md`), `notes/scripts/` (the SymPy/NumPy scripts of the constants checks), `verify-logs/`
-(recheck logs), `tools/` (the kernel-term comparison and the recheck script),
+(recheck logs), `tools/` (the kernel-term comparison, the recheck script and the axiom audits),
 [TRANSPARENCY.md](TRANSPARENCY.md), [CHANGELOG.md](CHANGELOG.md), [CREDITS.md](CREDITS.md) (credits and sources),
 [NOTICE](NOTICE), [LICENSE](LICENSE).
 
@@ -159,7 +260,7 @@ Other files: `notes/` (the review notes of the Target, unedited except the redac
 Lean `v4.32.0`, Mathlib `81a5d257c8e410db227a6665ed08f64fea08e997` (pinned in `lakefile.toml`, `lake-manifest.json`).
 
     lake exe cache get    # prebuilt Mathlib
-    lake build            # about 8,700 jobs, nearly all Mathlib from the cache
+    lake build            # both libraries, YangMillsTarget and Lattice; nearly all Mathlib from the cache
 
 Mathlib needs several GB of memory.
 

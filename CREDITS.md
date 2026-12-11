@@ -30,6 +30,17 @@
   Assessment 1 of the OpenAI construction (`docs/assessment-1.pdf`, 10 Nov 2026): read; it led to the Part B
   relaxation of 2026-11-14.
 
+## The strong-coupling lattice package (`Lattice/`)
+
+* K. Osterwalder, E. Seiler, *Gauge field theories on a lattice*, Ann. Phys. 110 (1978) 440, and E. Seiler, *Gauge
+  Theories as a Problem of Constructive Quantum Field Theory and Statistical Mechanics*, Lecture Notes in Physics
+  159, Springer, Berlin, 1982: the theorems formalized (area law and exponential clustering at strong coupling,
+  reflection positivity, the transfer matrix and its gap). The proofs in `Lattice/` follow a different, simpler
+  route for the upper bounds (TRANSPARENCY.md §8). Cited from general knowledge; not re-read for this release.
+* K. G. Wilson, *Confinement of quarks* (above): the lattice action and the area-law criterion.
+* `Lattice/ChallengeSpec.lean` is a file of the OpenAI submission (below and [NOTICE](NOTICE)), included only
+  because `Lattice/StrongSpec.lean` builds on it; the lattice files do not refer to its definitions.
+
 ## Lean libraries
 
 | Work | What was used | License |

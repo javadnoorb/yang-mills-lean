@@ -21,8 +21,9 @@ the redactions in §7.
 * **Tools.** Lean 4 (v4.32.0), Mathlib and `leanchecker`; SymPy and NumPy for the constants checks
   (`notes/scripts/`); builds and rechecks on a cloud build machine and on GitHub Actions.
 * **Where it lives.** The work happens in a private development repository, which holds much more than this release
-  (lattice proofs, other targets, a bridge to Xi Yin's OSReconstruction, reading notes, numerics). This repository
-  is a generated snapshot of the Target only; the Lean files are byte-identical to their sources except the first
+  (other lattice proofs, other targets, a bridge to Xi Yin's OSReconstruction, reading notes, numerics). This
+  repository is a generated snapshot of the Target and, since 2026-12-10, of the strong-coupling lattice package
+  (§8); the Lean files are byte-identical to their sources except the first
   comment line (README, "Layout"). Most reviews were done on the same declarations under older internal names; the
   renamings are checked at the level of kernel terms (CHANGELOG, "Names", "Release polish", "Readability").
 
@@ -208,6 +209,8 @@ Each entry gives the date found; details and the reviews are in [CHANGELOG.md](C
 * **Not a certified faithful formalization** of the Clay problem: the definition is stronger in several places and
   weaker in two (§3: no general operator product expansion; the stress tensor need not transform as a tensor), and
   no expert has checked it.
+* **The lattice results are not a step towards the Target.** The strong-coupling theorems of `Lattice/` (§8) hold
+  at a fixed lattice spacing and small β only; the continuum limit needs β → ∞. They are not used by the Target.
 * **Nothing computer-assisted** (interval arithmetic, numerical certificates) is in this release, and no result
   here depends on one.
 * The controls are consistency checks on the definition, not results about Yang–Mills theory. **This release
@@ -261,3 +264,45 @@ changelog cite, e.g. `notes/gross-group-YM-audit-2026-11-14.md` (an audit of ano
 expert-question draft, the bridge files, the partial positive control `IsYangMillsPartial` (it needs a full build of
 the OpenAI library), the log of the 2026-11-29 edit (`verify-logs/q36-s4-2026-11-29.md`), the notes of the v5
 and v6 changes (three studies and the adversarial review of 2026-12-10), and the plan and session log.
+
+## 8. The strong-coupling lattice package (`Lattice/`, added 2026-12-10)
+
+What the theorems say, and what they do not, is in the README ("Proved: strong-coupling lattice gauge theory").
+This section says how the package was made and checked.
+
+* **Known results.** The theorems are classical (Osterwalder–Seiler 1978; Seiler, LNP 159, 1982). Nothing in the
+  package is new mathematics. The two references were written out from general knowledge for this release; their
+  bibliographic data were not re-checked against a database, and the books and papers were not re-read for it.
+* **The proofs are not transcriptions.** They follow a route sketched by an AI agent in the development
+  repository's plan: for `β ≥ 0` all polymer activities are nonnegative, so partial sums are bounded by full sums
+  and no convergent cluster expansion is needed for the upper bounds; the infinite-volume limit compares two
+  copies of the system on one torus. The machine checks the proofs; the route itself was not compared with the
+  literature by a human.
+* **Drafted by AI agents**, under the same working rules as the Target (§1): the statements were written before
+  the proofs (for the positivity and plaquette-correlation statements, by the coordinating agent, as the file
+  headers say), and separate agent instances wrote the proofs. One statement was corrected before it was proved:
+  the first version of `PositiveSpec.lean` assumed only that the single-link measure is invariant under inversion,
+  and the proving agent found a counterexample (recorded in that file's header); left invariance was added.
+* **Machine checks.** In the development repository a full fresh-clone check passed on 2026-11-29 (cloud build
+  machine): build, source scan, the axioms of every constant (in two import groups, because AreaLaw and Clustering
+  declare the same auxiliary names), and `leanchecker` on every module. Since then the files changed only in
+  comments (2026-11-30: `Transfer.lean`, `YMGapSpec.lean`; checked comment-only by a comment-stripping comparison
+  and by comparing the exported kernel terms, no difference). On 2026-12-10, after Target v6 was adopted, all 19
+  modules were rebuilt on a fresh GitHub Actions runner as the import closure of `LatticeAreaLaw` and of
+  `Positive`/`YMStrongGap`, with `leanchecker` on those top modules and on `AreaLaw`, and with the axioms of the two
+  area-law theorems printed (standard only). This repository's workflow checks every module and every constant on
+  every push.
+* **Reviews.** Every statement file has an "Attack on the statements" (or equivalent) section written by the
+  drafting agent: why each hypothesis is needed and why the statement is not vacuous. An AI review (2026-11-30) of
+  the two unproved hypotheses in `Transfer.lean` (`StrongCouplingTransferOperator`, `LinkReflectionPositivity`)
+  found them faithful to Osterwalder–Seiler. Before this release an AI agent did a short adversarial read of the
+  three headline statements (area law, clustering, spectral gap): they are not vacuous (each holds at `β = 0` with a
+  nontrivial bound, and for `β < 1/c` gives genuine exponential decay), the gap holds for every transfer matrix that
+  reproduces the lattice limits (not only for a convenient one), and the README describes them as stated. **No
+  dedicated independent adversarial review of these statements was done, no human has reviewed them line by line,
+  and no expert has reviewed them.** No mutant (a false variant shown false in Lean) exists for them yet; the
+  counterexamples that motivate the hypotheses (a loop wrapping the torus, a group with trivial centre) are argued
+  in the file headers, not proved in Lean.
+* **Third-party file.** `Lattice/ChallengeSpec.lean` is the OpenAI submission's `ChallengeSpec.lean` (Apache-2.0),
+  unchanged except its import line (and the header line of this snapshot); see NOTICE. Ten of its definitions also
+  appear, renamed, in `YangMillsTarget/Continuation.lean`; the two copies are independent declarations.

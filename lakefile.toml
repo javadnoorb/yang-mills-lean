@@ -1,11 +1,22 @@
 name = "YangMillsTarget"
-defaultTargets = ["YangMillsTarget"]
+defaultTargets = ["YangMillsTarget", "Lattice"]
 
 [leanOptions]
 autoImplicit = false
 
 [[lean_lib]]
 name = "YangMillsTarget"
+
+# The strong-coupling lattice package (proved results at fixed lattice spacing and small β; see README). Module names
+# are those of the development repository, so the sources keep their imports; every module is a root so that Lake
+# resolves the imports. No root module imports them all: AreaLaw and Clustering declare the same auxiliary names and
+# cannot be imported in one file.
+[[lean_lib]]
+name = "Lattice"
+srcDir = "Lattice"
+roots = ["ChallengeSpec", "StrongSpec", "StrongSpec2", "YMGapSpec", "Counting", "Animals", "StrongCoupling",
+  "AreaLaw", "LatticeAreaLaw", "Clustering", "LatticeGap", "Transfer", "Gns", "Volume", "LatticeSpectralGap",
+  "PositiveSpec", "PositiveCone", "Positive", "YMStrongGap"]
 
 [[require]]
 name = "mathlib"
