@@ -6,6 +6,27 @@ approved by the maintainer with the diff shown. Every review was done by AI agen
 notes (`notes/`, see `notes/README.md`) and recheck logs (`verify-logs/`). A "recheck" below means a fresh-clone
 recheck: source scan, build, `#print axioms` showing only the three standard axioms, and `leanchecker`.
 
+## Added 2026-12-12: proofs of the controls C3 and C4 (the Target unchanged)
+
+The Target (`Statement.lean`) and its control files are unchanged.
+
+* **Two stated-only controls are now proved.** `Controls/NotWickTheory.lean` states C3
+  `TraceLawExcludesPowerLaws` (the trace law excludes every two-point function that is, near `0`, a finite sum of
+  powers) and C4 `NotOfPowerLaw` (a candidate all of whose fields have power-law connected two-point functions
+  fails `IsYangMills` for every group with simple Lie algebra) with their intended verdict TRUE, without proof. Both
+  are now proved, in a new Lake library `ControlProofs` (folder `ControlProofs/`, module `Pasym`):
+  `traceLawExcludesPowerLaws_proof` and `notOfPowerLaw_proof`, from Lemma P_asym (`pasym : PasymStatement`; a finite
+  expansion in `rⁿ log^ℓ(1/r)`, `ℓ ≥ 0`, plus a remainder `O(r^N log^L(1/r))`, `N > −8`, never has the trace-law
+  limit `A ≠ 0`). So every scale-invariant theory (free massless gluons, any CFT, a generalized free field of definite
+  dimension) is proved to fail Part C. The header of `NotWickTheory.lean` still lists C3 and C4 as stated only: the
+  Target's files are kept as approved, and the proofs live outside its library. The file is published byte-identical
+  to its source in the development repository except the first line; its namespace (`YangMills.Targets.LemmaG`) is
+  the one it was written in there.
+* **Checks.** Fresh-clone recheck in the development repository (build, statement match, `#print axioms` standard
+  only, `leanchecker`) on GitHub Actions on 2026-12-12. The public workflow now also builds `ControlProofs`, scans
+  it, audits the axioms of each of its constants (`tools/AxAuditControls.lean.in`, with `example`s checking that the
+  proofs have exactly the Target's statements of C3 and C4) and runs `leanchecker` on it.
+
 ## Added 2026-12-10: the strong-coupling lattice package (the Target unchanged)
 
 Released with the maintainer's approval (2026-12-10). The Target (`Statement.lean`) and its controls are unchanged.

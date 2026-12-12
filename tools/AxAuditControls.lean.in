@@ -1,0 +1,48 @@
+import Pasym
+/-! Axiom audit of the library `ControlProofs` (not part of the snapshot's libraries; run by recheck_snapshot.sh).
+For EVERY constant declared in one of the modules listed below: collect its axioms; any axiom other than
+propext, Classical.choice, Quot.sound is reported as NONSTANDARD (sorryAx included). Every theorem is listed with
+its axioms. Then the statement match: the proofs prove the Target's controls C3 and C4 as the Target states them. -/
+open Lean Elab Command
+
+elab "#ym_axiom_audit_control_proofs" : command => do
+  let env ← getEnv
+  let std : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
+  let mods : Array Name := #[`Pasym]
+  let mut nConst := 0
+  let mut nThm := 0
+  let mut nBad := 0
+  let mut seen : Array Name := #[]
+  for i in [0:env.header.moduleNames.size] do
+    let mod := env.header.moduleNames[i]!
+    unless mods.contains mod do continue
+    seen := seen.push mod
+    let data := env.header.moduleData[i]!
+    logInfo m!"MODULE {mod}: {data.constNames.size} constants"
+    for n in data.constNames do
+      let some ci := env.find? n | continue
+      nConst := nConst + 1
+      let axs ← collectAxioms n
+      let bad := axs.filter (fun a => !std.contains a)
+      if !bad.isEmpty then
+        nBad := nBad + 1
+        logInfo m!"NONSTANDARD {mod} {n}: {bad}"
+      if ci matches .thmInfo _ then
+        nThm := nThm + 1
+        unless n.isInternal do
+          logInfo m!"AX {mod} {n}: {axs}"
+  for m in mods do
+    unless seen.contains m do logError m!"MODULE MISSING {m}"
+  logInfo m!"AXIOM_AUDIT_CONTROL_PROOFS modules={seen.size} constants={nConst} theorems={nThm} nonstandard={nBad}"
+
+#ym_axiom_audit_control_proofs
+
+-- Statement match: the Target's controls C3 and C4 (stated in `YangMillsTarget/Controls/NotWickTheory.lean`), and
+-- Lemma P_asym, are proved as stated.
+example : YangMills.Controls.NotWickV6.TraceLawExcludesPowerLaws :=
+  YangMills.Targets.LemmaG.traceLawExcludesPowerLaws_proof
+example : YangMills.Controls.NotWickV6.NotOfPowerLaw := YangMills.Targets.LemmaG.notOfPowerLaw_proof
+example : YangMills.Targets.LemmaG.PasymStatement := YangMills.Targets.LemmaG.pasym
+#print axioms YangMills.Targets.LemmaG.traceLawExcludesPowerLaws_proof
+#print axioms YangMills.Targets.LemmaG.notOfPowerLaw_proof
+#print axioms YangMills.Targets.LemmaG.pasym

@@ -3,7 +3,8 @@
 # Usage: recheck_snapshot.sh <clone-dir> <AxAudit.lean> [<more axiom-audit files>...]
 #   (call it inside `flock /tmp/ym-build.lock` on a shared machine)
 # Steps: source scan; lake exe cache get + lake build; axiom audit (each audit file); leanchecker on every module.
-# Two libraries: YangMillsTarget (the Target and its controls) and Lattice (the strong-coupling lattice package).
+# Three libraries: YangMillsTarget (the Target and its controls), Lattice (the strong-coupling lattice package) and
+# ControlProofs (proofs of controls the Target states without proof).
 set -u
 D=$1; shift
 AXS=("$@")
@@ -14,9 +15,12 @@ echo "clone HEAD $(git rev-parse HEAD)"; git status --short | head
 MODS=$(find YangMillsTarget -name '*.lean' | sed 's|\.lean$||; s|/|.|g' | sort)
 LMODS=""
 [ -d Lattice ] && LMODS=$(find Lattice -name '*.lean' | sed 's|^Lattice/||; s|\.lean$||; s|/|.|g' | sort)
-echo "modules: $(echo $MODS | wc -w) + root YangMillsTarget; Lattice: $(echo $LMODS | wc -w)"
+CMODS=""
+[ -d ControlProofs ] && CMODS=$(find ControlProofs -name '*.lean' | sed 's|^ControlProofs/||; s|\.lean$||; s|/|.|g' | sort)
+echo "modules: $(echo $MODS | wc -w) + root YangMillsTarget; Lattice: $(echo $LMODS | wc -w); ControlProofs: $(echo $CMODS | wc -w)"
 FILES="YangMillsTarget.lean $(find YangMillsTarget -name '*.lean' | sort)"
 [ -d Lattice ] && FILES="$FILES $(find Lattice -name '*.lean' | sort)"
+[ -d ControlProofs ] && FILES="$FILES $(find ControlProofs -name '*.lean' | sort)"
 echo "== source scan (strict: any hit fails, except the exact comment lines listed in tools/scan_allow.txt)"
 ALLOW=tools/scan_allow.txt
 STRICT=0
@@ -57,6 +61,6 @@ LCF=0
 # `leanchecker YangMillsTarget` would check all of them at once (it ran out of memory on 15 GB). The root module
 # YangMillsTarget declares no constants (AxAudit prints "MODULE YangMillsTarget: 0 constants"), so the calls
 # below replay every declaration of the package.
-for m in $MODS $LMODS; do lake env leanchecker "$m" > lc.out 2>&1; rc=$?; echo "LC $m rc=$rc"; [ $rc = 0 ] || { LCF=1; tail -5 lc.out; }; done
+for m in $MODS $LMODS $CMODS; do lake env leanchecker "$m" > lc.out 2>&1; rc=$?; echo "LC $m rc=$rc"; [ $rc = 0 ] || { LCF=1; tail -5 lc.out; }; done
 echo "LEANCHECKER_FAILS=$LCF"
 echo "RECHECK_DONE"

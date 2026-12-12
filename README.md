@@ -90,6 +90,10 @@ positive control: nothing in it shows that Parts A, B and C can be satisfied tog
 In brief, the controls show:
 
 * the trivial theory and Wick theories of finitely many free fields fail `IsYangMills` (`TrivialAndFreeFail`);
+* every theory whose connected two-point functions are, near `0`, finite sums of powers (free massless gluons, any
+  conformal field theory, a generalized free field of definite dimension) fails `IsYangMills`: the trace law's
+  `r⁸ log²(1/r)` cannot be matched by powers alone (C3 and C4 of `NotWickTheory`, proved in `ControlProofs/Pasym.lean`,
+  added 2026-12-12);
 * the two orders of limits are genuinely different, subsequence mutants fail, and gauge-blind insertions fail Part B
   (`OrderOfLimits`);
 * wrong constants in the short-distance laws are rejected (`ShortDistance`);
@@ -103,7 +107,7 @@ In brief, the controls show:
   current one (`ClosedOF`), v5 implies the text before v4 (`ShortDistance`), the torus-first-only text implies the
   current Part B (`OrderOfLimits`), and a 2026-11-29 simplification changed nothing (`BeforeQ42`).
 
-The details, module by module (all modules are under `YangMillsTarget/Controls/`):
+The details, module by module (all modules are under `YangMillsTarget/Controls/`, except the proofs in `ControlProofs/` below):
 
 | Module (namespace) | Content |
 |---|---|
@@ -114,10 +118,17 @@ The details, module by module (all modules are under `YangMillsTarget/Controls/`
 | `ClosedOF.lean` (`YangMills.Controls.ClosedOF`) | Target v5: the v4 `closed` implies the current one (`millennium_of_current`, against a verbatim copy of the old `closed`, everything else as now); `osConj` is the lattice Osterwalder–Seiler conjugate (`eval_osConj`); for a polynomial of definite reflection parity the new hypothesis follows from the old one (`pairing_of_parity`; spatial plaquettes `Re tr U_□`, `Im tr U_□`: `pairing_spatialPlaq`); the pairing ignores unimodular phases of the coefficients (`pairing_phase_invariant`); mutant `not_osConjNoBar` |
 | `BeforeQ42.lean` (`YangMills.Controls.BeforeQ42`) | the 2026-11-29 edit (one connected two-point function) left the statement's meaning unchanged: `millennium_iff_beforeQ42`, the frozen v5 against verbatim copies of the old definitions. (The module name refers to an internal step of the development; the module holds the statement as it stood before the 2026-11-29 edit.) |
 | `V5.lean` (`YangMills.Controls.V5`) | Target v6: a verbatim copy of the v5 definitions that changed, and the exact comparisons: v5 Part C implies Part C with the v6 non-triviality clause and without the rotation clause (`stressAndInteractionNoRotation_of_v5`); v6 Part C implies the same (`stressAndInteraction_toNoRotation`: the rotation clause is the only new requirement); v5 with the rotation clause implies v6 for a representation that sees every automorphism (`isYangMills_of_v5Rot`) and, at the level of the problem, given that every group has such a representation (stated, not proved), `millennium_of_v5Rot`; Part C depends on the group only through `dim g` (`stressAndInteraction_congr`) |
-| `NotWickTheory.lean` (`YangMills.Controls.NotWickV6`) | Target v6, non-triviality: the v5 clause implies the v6 one; every Wick theory still fails (`notOfWickV6`); without the `log²` the trace law would admit the power `r⁻⁸` (`not_mutantNoLog`); further controls stated with their intended verdicts, not proved (constants and power laws are excluded; the joint clause is strictly weaker; the trace laws alone do not exclude a Wick trace) |
+| `NotWickTheory.lean` (`YangMills.Controls.NotWickV6`) | Target v6, non-triviality: the v5 clause implies the v6 one; every Wick theory still fails (`notOfWickV6`); without the `log²` the trace law would admit the power `r⁻⁸` (`not_mutantNoLog`); further controls stated with their intended verdicts: C3 `TraceLawExcludesPowerLaws` and C4 `NotOfPowerLaw` (power laws are excluded) are proved in `ControlProofs/Pasym.lean` (below; this file's header still says "stated only", since the Target's files are kept as approved); not proved: constants are excluded, the joint clause is strictly weaker, the trace laws alone do not exclude a Wick trace |
 | `WardRotation.lean` (`YangMills.Controls.WardRotationV6`) | Target v6, rotation Ward identity: dropping it weakens Part C (`toNoRotation`); stated, not proved: the mutant without the spin term, the sign symmetry, and non-vacuity of the quantifier over Lorentz motions |
 | `Representations.lean` (`YangMills.Controls.Representations`) | Target v6, choice of representation: a trace-preserving automorphism that is not inner violates the condition (`notTraceSees_of_outer`); SU(2) is not isomorphic to the disconnected `{u ∈ U(2) : det u = ±1}`, which has the same Lie algebra (`notSwapSU2Pm`); `IsYangMills` depends on the group only up to isomorphism (`isYangMillsCongr`); stated, not proved: SU(2) satisfies the condition, and the freedom of choice is real |
 | `Support/ConstantLimit.lean` | lemmas used by the order-of-limits controls: constant insertions, separated configurations (`all_sep`, `timePair_separated`) and a bump test function (`bumpTest`) |
+
+Proofs of controls that the Target's files state without proof are in the Lake library `ControlProofs` (folder
+`ControlProofs/`, outside the Target's library, so that the Target's files stay as approved):
+
+| Module (namespace) | Content |
+|---|---|
+| `ControlProofs/Pasym.lean` (`YangMills.Targets.LemmaG`) | `traceLawExcludesPowerLaws_proof : TraceLawExcludesPowerLaws` (C3) and `notOfPowerLaw_proof : NotOfPowerLaw` (C4), both from Lemma P_asym (`pasym : PasymStatement`): a finite expansion `Σ cᵢ rⁿⁱ logˡⁱ(1/r)` (real `nᵢ`, `ℓᵢ ≥ 0`) plus a remainder `O(r^N log^L(1/r))` with `N > −8` never has `r⁸ log²(1/r) f(r) → A ≠ 0` as `r → 0⁺`. (The namespace is that of the development repository's file the proofs were first written in.) |
 
 "Proved" here means: compiled from a fresh clone with no `sorry`, `#print axioms` showing only `propext`,
 `Classical.choice`, `Quot.sound`, and replayed by `leanchecker`. For this release (Target v6) the Lean files passed
@@ -215,8 +226,8 @@ groups) and `leanchecker` on every push. The statements were reviewed only by AI
 ## Layout
 
 **Where this comes from.** The statement is developed in a private development repository, which holds much more
-than this release. This repository is a generated snapshot of the Target and of the strong-coupling lattice
-package. Some notes, logs and Lean comments here refer to files and names of the development repository that are
+than this release. This repository is a generated snapshot of the Target, of the strong-coupling lattice
+package and of the control proofs (`ControlProofs/`). Some notes, logs and Lean comments here refer to files and names of the development repository that are
 not published (the plan, the session log, other notes, the bridge to Xi Yin's OSReconstruction, older names of the
 declarations; in `Lattice/`, its `PLAN.md`, review notes and other Lean files such as `Decouple.lean`); those
 references are left in place, unedited.
@@ -236,6 +247,7 @@ references are left in place, unedited.
 | `Lattice/PositiveSpec.lean`, `PositiveCone.lean`, `Positive.lean` | link reflection positivity, positivity of the transfer matrix |
 | `Lattice/YMGapSpec.lean`, `YMStrongGap.lean` | plaquette correlations at strong coupling (and open statements about the gap at every coupling) |
 | `Lattice/ChallengeSpec.lean`, `StrongSpec.lean`, `StrongSpec2.lean` | statement files the lattice files import (`ChallengeSpec.lean` from the OpenAI submission, unchanged); their open `Prop`s are not claimed |
+| `ControlProofs/Pasym.lean` | Lemma P_asym and the proofs of the controls C3 and C4 of `NotWickTheory.lean` |
 
 Conventions. `GaugeGroup.n` is an index shift: the group consists of `(n+1)×(n+1)` unitary matrices (so `n = 1` is
 a subgroup of U(2)). `GaugeGroup.image` is the group itself, a closed subgroup of that unitary group (the name comes
@@ -245,7 +257,8 @@ domain, with the vacuum cyclic; W2 is Poincaré covariance of the fields; W3 is 
 separation.
 
 The Lean files are byte-identical to their sources in the development repository (its Lake project `ym-target/`;
-for `Lattice/`, its folders `lattice/`, `decouple/` and `targets/`, with the same module names) except for the
+for `Lattice/`, its folders `lattice/`, `decouple/` and `targets/`, and for `ControlProofs/`, its folder `targets/`,
+with the same module names) except for the
 first line (a comment naming the source file). The tool that generates this snapshot checks that.
 How the declarations relate to their earlier internal names is recorded in [TRANSPARENCY.md](TRANSPARENCY.md) §2.
 
@@ -260,7 +273,7 @@ Other files: `notes/` (the review notes of the Target, unedited except the redac
 Lean `v4.32.0`, Mathlib `81a5d257c8e410db227a6665ed08f64fea08e997` (pinned in `lakefile.toml`, `lake-manifest.json`).
 
     lake exe cache get    # prebuilt Mathlib
-    lake build            # both libraries, YangMillsTarget and Lattice; nearly all Mathlib from the cache
+    lake build            # the three libraries, YangMillsTarget, Lattice, ControlProofs; Mathlib from the cache
 
 Mathlib needs several GB of memory.
 

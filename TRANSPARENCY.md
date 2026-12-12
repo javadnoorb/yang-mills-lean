@@ -23,7 +23,7 @@ the redactions in §7.
 * **Where it lives.** The work happens in a private development repository, which holds much more than this release
   (other lattice proofs, other targets, a bridge to Xi Yin's OSReconstruction, reading notes, numerics). This
   repository is a generated snapshot of the Target and, since 2026-12-10, of the strong-coupling lattice package
-  (§8); the Lean files are byte-identical to their sources except the first
+  (§8) and, since 2026-12-12, of the proofs of two controls (§9); the Lean files are byte-identical to their sources except the first
   comment line (README, "Layout"). Most reviews were done on the same declarations under older internal names; the
   renamings are checked at the level of kernel terms (CHANGELOG, "Names", "Release polish", "Readability").
 
@@ -306,3 +306,19 @@ This section says how the package was made and checked.
 * **Third-party file.** `Lattice/ChallengeSpec.lean` is the OpenAI submission's `ChallengeSpec.lean` (Apache-2.0),
   unchanged except its import line (and the header line of this snapshot); see NOTICE. Ten of its definitions also
   appear, renamed, in `YangMillsTarget/Continuation.lean`; the two copies are independent declarations.
+
+## 9. Proofs of the controls C3 and C4 (`ControlProofs/`, added 2026-12-12)
+
+* **What.** `ControlProofs/Pasym.lean` proves two controls that `YangMillsTarget/Controls/NotWickTheory.lean` states
+  without proof: C3 `TraceLawExcludesPowerLaws` and C4 `NotOfPowerLaw` (README, "Controls"). The statements are the
+  Target's own; the audit file `tools/AxAuditControls.lean.in` checks with `example`s that the proofs have exactly
+  those types. The lemma they use, P_asym (`PasymStatement`), was stated before its proof
+  and reviewed by an AI agent together with its mutant (log powers `ℓ ≥ −2` allowed: false, since `r⁻⁸ log⁻²(1/r)`
+  has the limit 1; that refutation is in the development repository, not in this release).
+* **How it was made.** Drafted by AI agents under the rules of §1. The file was split out of a larger file of the
+  development repository (which also holds statements that are not part of this release) by moving the declarations
+  unchanged; two docstrings lost internal labels. Both the original and the split were rechecked on fresh GitHub
+  Actions runners on 2026-12-12 (build, statement match, axioms standard only, `leanchecker`).
+* **Not claimed.** C3 and C4 are consistency checks on the definition (they show that scale-invariant theories
+  fail Part C), not results about Yang–Mills theory. No human has reviewed the proofs line by line; the Lean kernel
+  checked them.

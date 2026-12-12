@@ -1,5 +1,5 @@
 name = "YangMillsTarget"
-defaultTargets = ["YangMillsTarget", "Lattice"]
+defaultTargets = ["YangMillsTarget", "Lattice", "ControlProofs"]
 
 [leanOptions]
 autoImplicit = false
@@ -17,6 +17,14 @@ srcDir = "Lattice"
 roots = ["ChallengeSpec", "StrongSpec", "StrongSpec2", "YMGapSpec", "Counting", "Animals", "StrongCoupling",
   "AreaLaw", "LatticeAreaLaw", "Clustering", "LatticeGap", "Transfer", "Gns", "Volume", "LatticeSpectralGap",
   "PositiveSpec", "PositiveCone", "Positive", "YMStrongGap"]
+
+# Proofs of controls of the Target that the Target states without proof (C3 `TraceLawExcludesPowerLaws`, C4
+# `NotOfPowerLaw` of `Controls/NotWickTheory.lean`), with the lemma they use (P_asym). Kept outside the Target's
+# library so that the Target's files stay as approved.
+[[lean_lib]]
+name = "ControlProofs"
+srcDir = "ControlProofs"
+roots = ["Pasym"]
 
 [[require]]
 name = "mathlib"
